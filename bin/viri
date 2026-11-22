@@ -1,0 +1,61 @@
+#!/usr/bin/env dotslash
+
+{
+  "name": "viri",
+  "platforms": {
+    "macos-aarch64": {
+      "size": 6115715,
+      "hash": "blake3",
+      "digest": "1f39b8177dc1b4508385ff5453f1d0cc712fb3e81f56860875613af1c40191fe",
+      "path": "viri",
+      "providers": [
+        {
+          "url": "https://github.com/kejadlen/viridian/releases/download/v2026-11-23-0001+98bcfa8/viri-aarch64-apple-darwin.tar.gz"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/kejadlen/viridian",
+          "tag": "v2026-11-23-0001+98bcfa8",
+          "name": "viri-aarch64-apple-darwin.tar.gz"
+        }
+      ],
+      "format": "tar.gz"
+    },
+    "linux-aarch64": {
+      "size": 6808275,
+      "hash": "blake3",
+      "digest": "c3fd7ae42f8ac6249a122fcacbab43b0ea4ff21562e0e7870e907c8cd36e98d2",
+      "path": "viri",
+      "providers": [
+        {
+          "url": "https://github.com/kejadlen/viridian/releases/download/v2026-11-23-0001+98bcfa8/viri-aarch64-unknown-linux-musl.tar.gz"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/kejadlen/viridian",
+          "tag": "v2026-11-23-0001+98bcfa8",
+          "name": "viri-aarch64-unknown-linux-musl.tar.gz"
+        }
+      ],
+      "format": "tar.gz"
+    },
+    "linux-x86_64": {
+      "size": 7133298,
+      "hash": "blake3",
+      "digest": "5426d635a3862e86bc4f92eaecb205d783a3578108c0d75d7bad33554b0280c1",
+      "path": "viri",
+      "providers": [
+        {
+          "url": "https://github.com/kejadlen/viridian/releases/download/v2026-11-23-0001+98bcfa8/viri-x86_64-unknown-linux-musl.tar.gz"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/kejadlen/viridian",
+          "tag": "v2026-11-23-0001+98bcfa8",
+          "name": "viri-x86_64-unknown-linux-musl.tar.gz"
+        }
+      ],
+      "format": "tar.gz"
+    }
+  }
+}

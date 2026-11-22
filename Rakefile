@@ -307,6 +307,17 @@ namespace :dotslash do
     end
   end
 
+  desc "Update viri"
+  task(:viri) do
+    update_dotslash_release(name: "viri", repo: "kejadlen/viridian") do
+      {
+        "macos-aarch64" => "viri-aarch64-apple-darwin.tar.gz",
+        "linux-aarch64" => "viri-aarch64-unknown-linux-musl.tar.gz",
+        "linux-x86_64" => "viri-x86_64-unknown-linux-musl.tar.gz",
+      }
+    end
+  end
+
   desc "Update all dotslash files"
   task all: %i[
     age
@@ -324,6 +335,7 @@ namespace :dotslash do
     ranger
     sops
     tree_sitter
+    viri
     yt-dlp
     zizmor
     zoxide
