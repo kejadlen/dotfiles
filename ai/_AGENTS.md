@@ -29,6 +29,7 @@ are meaningless to humans.
 - Cite primary sources: the documentation, spec, or code itself, not
   a summary or a recollection of it
 - When working with GitHub, read .github templates for PRs and issues
+- In chat, link every PR with its full URL, not a bare `#123`
 - Attribute AI-written content: commits and PRs use the `Assisted-by`
   trailer (`describing-changes` owns the format); elsewhere, a footer
 - Before asking me to approve anything that posts under my name — a
