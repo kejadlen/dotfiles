@@ -58,7 +58,7 @@
          :session session.session_id
          :window window.window_id
          :block block.block_id
-         :where (.. session.label ":" index " · " dir)
+         :where (.. session.label ":" index)
          :message (if (not= (or record.msg "") "") record.msg
                       (= state :blocked) (or record.kind "")
                       "")
@@ -120,8 +120,8 @@
                 (do
                   (tset by-block row.block row)
                   {:id row.block
-                   :title row.where
-                   :subtitle (.. row.app (if (= row.message "") "" (.. " — " row.message)))
+                   :title (if (= row.message "") row.dir row.message)
+                   :subtitle (.. row.where " · " row.app)
                    :icon (. state-icon row.state)
                    :detail (if (= row.updated 0) row.state
                                (.. row.state " " (age (- now row.updated))))}))
