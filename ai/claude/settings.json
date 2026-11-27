@@ -1,7 +1,13 @@
 {
   "env": {
     "AI_AGENT": "claude",
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1",
     "DISABLE_AUTOUPDATER": "1",
+    "NODE_EXTRA_CA_CERTS": "/Users/alpha/sync/src/boxen/modules/nixos/caddy-root.crt",
+    "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "https://traces/insert/opentelemetry/v1/traces",
+    "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL": "http/protobuf",
+    "OTEL_TRACES_EXPORTER": "otlp",
     "PLAYWRIGHT_MCP_BROWSER": "webkit"
   },
   "permissions": {
