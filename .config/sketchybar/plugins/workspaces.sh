@@ -33,8 +33,10 @@ readonly SEP_PREFIX=workspace-separator.
 readonly OMNIWM_SETTINGS="$HOME/.config/omniwm/settings.toml"
 
 # OmniWM app names to sketchybar-app-font ligatures, which the font draws as
-# icons; anything unlisted gets the generic one. The font has no Glide glyph,
-# and Glide is a Firefox fork.
+# icons; anything unlisted gets the generic one. Glide borrows Firefox's glyph,
+# and Steam's windows belong to Steam Helper. The Miniflux and Phanpy glyphs
+# aren't in a release yet, so they need a font built from
+# kejadlen/sketchybar-app-font.
 readonly ICONS='{
   "1Password": ":one_password:",
   "Calendar": ":calendar:",
@@ -48,16 +50,19 @@ readonly ICONS='{
   "Mail": ":mail:",
   "MailMate": ":mail:",
   "Messages": ":messages:",
+  "Miniflux": ":miniflux:",
   "Music": ":music:",
   "Notion": ":notion:",
   "Obsidian": ":obsidian:",
   "OrbStack": ":orbstack:",
+  "Phanpy": ":phanpy:",
   "Preview": ":preview:",
   "Rex": ":rex:",
   "Rex Beta": ":rex:",
   "Safari": ":safari:",
   "Slack": ":slack:",
   "Steam": ":steam:",
+  "Steam Helper": ":steam:",
   "System Settings": ":gear:",
   "zoom.us": ":zoom:"
 }'
@@ -98,7 +103,7 @@ draw() {
     existing=$(sketchybar --query bar | jq -r '.items[]')
 
     local args=() wanted=() monitor previous="" separators=0
-    local raw name state apps item color bg border
+    local raw name state apps item color bg border label_drawing icon_pad_right
     while IFS=$'\t' read -r monitor raw name state apps; do
         if [[ -n $previous && $monitor != "$previous" ]]; then
             separators=$((separators + 1))
@@ -140,12 +145,20 @@ draw() {
             occupied) color=0xffffffff bg=0x00000000 border=0 ;;
             *) color=0x80ffffff bg=0x00000000 border=0 ;;
         esac
+        # With no label, the icon's right padding closes the pill, so it
+        # matches the left to keep the name centered.
+        if [[ -n $apps ]]; then
+            label_drawing=on icon_pad_right=3
+        else
+            label_drawing=off icon_pad_right=8
+        fi
         args+=(--set "$item"
             icon="$name"
             icon.color="$color"
+            icon.padding_right="$icon_pad_right"
             label="$apps"
             label.color="$color"
-            label.drawing="$([[ -n $apps ]] && echo on || echo off)"
+            label.drawing="$label_drawing"
             background.drawing=on
             background.color="$bg"
             background.border_width="$border")
