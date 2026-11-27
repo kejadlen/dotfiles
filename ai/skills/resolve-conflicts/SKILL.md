@@ -187,6 +187,14 @@ jj reports `Existing conflicts were resolved or abandoned from N commits`.
 When no conflicts remain, skip steps 2–4 entirely — there is nothing to
 squash, because the revisions were rewritten directly.
 
+**After `jj absorb`, a clean child can go conflicted instead.** When absorb
+sends a hunk to an ancestor across a later commit that edited the same lines,
+the ancestor conflicts while the later commit's recorded tree stays clean.
+Resolving the ancestor then conflicts that later commit. Its pre-resolution
+commit (listed under "Changed commits" by `jj op show`) holds the intended
+content, so feed `jj file show -r <old-commit-id> <path>` to the `cp` tool, then
+confirm `@`'s tree matches what it was before you started.
+
 **Resolving the root can push a fresh conflict into a downstream
 megamerge.** A merge commit whose tree recorded the old resolution goes
 `(conflict)` once its parents change, so a clean run at the root can be
