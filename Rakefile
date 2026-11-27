@@ -364,7 +364,9 @@ namespace :nix do
     dest = File.expand_path("~/Applications/Nix Apps")
     # Only the profile's links into the store are "unsafe"; links inside a
     # bundle stay links, which keeps code signatures valid.
-    sh "rsync", "-a", "--copy-unsafe-links", "--delete", "#{src}/", "#{dest}/"
+    # Every store file has the same mtime, so rsync's size+mtime check skips
+    # changed files that kept their size; --checksum compares contents.
+    sh "rsync", "-a", "--checksum", "--copy-unsafe-links", "--delete", "#{src}/", "#{dest}/"
     # Store files are read-only, so the next --delete would fail without this.
     sh "chmod", "-R", "u+w", dest
   end
