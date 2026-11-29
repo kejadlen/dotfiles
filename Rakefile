@@ -244,8 +244,8 @@ namespace :dotslash do
     update_dotslash_release(name: "ranger", repo: "kejadlen/ranger") do
       {
         "macos-aarch64" => "ranger-aarch64-apple-darwin.tar.gz",
-        "linux-aarch64" => "ranger-aarch64-unknown-linux-gnu.tar.gz",
-        "linux-x86_64" => "ranger-x86_64-unknown-linux-gnu.tar.gz",
+        "linux-aarch64" => "ranger-aarch64-unknown-linux-musl.tar.gz",
+        "linux-x86_64" => "ranger-x86_64-unknown-linux-musl.tar.gz",
       }
     end
   end
