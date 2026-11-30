@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795926646,
+        "narHash": "sha256-dWGDjjYTf48022O6ABGHb724GG7S3qDf/BiYEHSw5lU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ebe7efa7572dcf8cac6afe2bba35317d69a76aa6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "project": {
+      "locked": {
+        "dir": "nix/empty-project",
+        "lastModified": 1795972727,
+        "narHash": "sha256-N736xRPpRQWf9qCHJNSQjBviNwovc9DZ1phAJPxsTQQ=",
+        "owner": "kejadlen",
+        "repo": "ramekin",
+        "rev": "06d19f382a0af89706460cbd55a4fc155c6a0143",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nix/empty-project",
+        "owner": "kejadlen",
+        "repo": "ramekin",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "project": "project"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

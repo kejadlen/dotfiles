@@ -10,6 +10,7 @@
     let
       forAllSystems = nixpkgs.lib.genAttrs [
         "aarch64-darwin"
+        "aarch64-linux"
         "x86_64-linux"
       ];
     in
@@ -64,10 +65,39 @@
         }
       );
 
-      devShells = forAllSystems (system: {
-        default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
-          packages = [ nixpkgs.legacyPackages.${system}.ruby_4_0 ];
-        };
-      });
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit (pkgs.stdenv.hostPlatform) isLinux;
+
+          # Rex ships a glibc binary, so run DotSlash's copy through nix's loader.
+          rex = pkgs.writeShellScriptBin "rex" ''
+            exec ${pkgs.stdenv.cc.bintools.dynamicLinker} \
+              "$(${pkgs.dotslash}/bin/dotslash -- fetch ${./.ramekin/bin/rex})" "$@"
+          '';
+        in
+        {
+          # The Linux extras are for ramekin sessions; the Mac has its own copies.
+          default = pkgs.mkShellNoCC (
+            {
+              packages = [
+                pkgs.ruby_4_0
+              ]
+              ++ pkgs.lib.optionals isLinux [
+                pkgs.lua5_4
+                pkgs.lua54Packages.fennel
+                pkgs.mergiraf
+                pkgs.shellcheck
+                rex
+              ];
+            }
+            // pkgs.lib.optionalAttrs isLinux {
+              # Stands in for the ~/.luarocks fennel.lua that the Fennel configs load.
+              LUA_PATH = "${pkgs.lua54Packages.fennel}/share/lua/5.4/?.lua;;";
+            }
+          );
+        }
+      );
     };
 }
