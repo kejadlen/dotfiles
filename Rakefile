@@ -329,6 +329,12 @@ namespace :nix do
     sh "nix flake update"
     Rake::Task["nix:upgrade"].invoke
   end
+
+  # A month of generations keeps a rollback around for a bad upgrade.
+  desc "Delete profile generations older than 30 days and collect garbage"
+  task :gc do
+    sh "nix-collect-garbage", "--delete-older-than", "30d"
+  end
 end
 
 namespace :nvim do
