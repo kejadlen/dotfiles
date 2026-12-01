@@ -192,7 +192,7 @@ pull = ["util", "exec", "--", "bash", "-c", """
   # the direct children of non-trunk immutable commits leaves work we have
   # stacked on someone else's branch in place.
   jj rebase \
-    --source "roots(trunk()..reachable(@, mutable())) & ~children(immutable() & ~::trunk())" \
+    --source "roots(reachable(@, mutable())) & ~children(immutable() & ~::trunk())" \
     --onto "trunk()" \
     --simplify-parents
   jj sweep
