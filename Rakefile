@@ -1,51 +1,5 @@
 require "json"
 
-namespace :sync do
-  desc "Sync David Lanham wallpapers (assumes the unzipped updates are in ~/Downloads)"
-  task :dlanham do
-    rm_rf File.expand_path("~/Dropbox/wallpapers/dlanham wallpapers/Newest Additions")
-    FileList[File.expand_path("~/Downloads/dlanham*")].each do |dir|
-      cmd = %w[ rsync -avz --exclude *.DS_Store . ]
-      cmd << File.expand_path(dir.pathmap("~/Dropbox/wallpapers/%f"))
-      Dir.chdir dir do
-        sh *cmd
-      end
-      rm_r dir
-    end
-  end
-
-  desc "Sync submodules"
-  task :submodules do
-    sh "git submodule sync"
-    sh "git submodule foreach git pull"
-  end
-
-  desc "Sync puzzles from ~/Downloads"
-  task :puzzles do
-    Dir[File.expand_path("~/Downloads/*")].each do |file|
-      dir = case file.pathmap("%f")
-            when /^diagramless\d+.pdf$/i
-              "diagramless"
-            when /^201\dW(?:eek)?\d.*/
-              "GM"
-            end
-      next if dir.nil?
-
-      dir = File.expand_path(File.join("~/Dropbox/Shared/Puzzles", dir))
-      mv file, dir
-    end
-  end
-
-  desc "Sync a config"
-  task :config, [:config, :to] do |t, args|
-    config = File.expand_path(args[:config])
-    to = args[:to] || config.sub(Dir.home, '\0/.dotfiles')
-
-    mv config, to
-    ln_s to, config
-  end
-end
-
 namespace :dotslash do
   # The tag recorded in an existing bin/<name>, or nil when it has yet to be
   # generated.
