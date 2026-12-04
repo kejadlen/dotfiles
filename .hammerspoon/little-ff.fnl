@@ -1,8 +1,7 @@
-(local {: chomp : with-ax-hotfix} (require :utils))
+(local {: with-ax-hotfix} (require :utils))
+(local omniwm (require :omniwm))
 
 (local log (hs.logger.new :little-ff :info))
-
-(local omniwmctl (.. (os.getenv :HOME) :/.nix-profile/bin/omniwmctl))
 
 (local browser (let [_ff {:bin "/Applications/Firefox Developer Edition.app/Contents/MacOS/firefox"
                           :bundle-id :org.mozilla.firefoxdeveloperedition
@@ -21,36 +20,13 @@
                 (: :bundleID))
       browser.bundle-id win)))
 
-;; Never run these synchronously. Opening a URL activates Hammerspoon, and a
-;; window manager answers an activation by querying the app over the
-;; accessibility API. A blocking hs.execute deadlocks the two until the
-;; window manager's AX timeout fires.
-(λ omniwm-run [args cb]
-  "Calls `cb` with omniwmctl's output, or nil when it fails"
-  (let [on-exit (fn [rc out err]
-                  (let [out (chomp (.. out err))]
-                    (if (or (= rc 0) (out:find :no_change 1 true))
-                        (cb out)
-                        (do
-                          (log.w :omniwmctl (table.concat args " ") "failed:"
-                                 out)
-                          (cb)))))]
-    (: (hs.task.new omniwmctl on-exit args) :start)))
-
-(λ omniwm-query [args cb]
-  "Calls `cb` with the query's decoded payload, or nil when it fails"
-  (omniwm-run (doto (icollect [_ a (ipairs args) &into [:query]] a)
-                (table.insert :--format)
-                (table.insert :json))
-              #(cb (-?> $1 (hs.json.decode) (?. :result :payload)))))
-
 (λ focused-workspace [cb]
   "Calls `cb` with the name of the focused omniwm workspace, or nil"
-  (omniwm-query [:active-workspace] #(cb (?. $1 :workspace :rawName))))
+  (omniwm.query [:active-workspace] #(cb (?. $1 :workspace :rawName))))
 
 (λ omniwm-window [win cb]
   "Calls `cb` with omniwm's record for `win`, or nil"
-  (omniwm-query [:windows
+  (omniwm.query [:windows
                  :--bundle-id
                  browser.bundle-id
                  :--fields
@@ -73,9 +49,9 @@
   ;; omniwm can only toggle the focused window, so confirm it's still ours.
   (if (= ow-win.mode :floating)
       (cb)
-      (omniwm-query [:windows :--focused :--fields :id]
+      (omniwm.query [:windows :--focused :--fields :id]
                     #(if (= (?. $1 :windows 1 :id) ow-win.id)
-                         (omniwm-run [:command :toggle-focused-window-floating]
+                         (omniwm.run [:command :toggle-focused-window-floating]
                                      cb)
                          (do
                            (log.w "Focus moved off the new window; not floating it")
@@ -83,8 +59,8 @@
 
 (λ move-and-focus [ow-win workspace cb]
   ;; Navigating follows the window, so the sidebar keystroke lands on it.
-  (omniwm-run [:window :move-to-workspace ow-win.id workspace]
-              #(omniwm-run [:window :navigate ow-win.id] cb)))
+  (omniwm.run [:window :move-to-workspace ow-win.id workspace]
+              #(omniwm.run [:window :navigate ow-win.id] cb)))
 
 (λ place-little-ff [win ?workspace]
   "Moves `win` to `?workspace`, floats it, then sizes it.
