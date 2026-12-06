@@ -77,19 +77,28 @@
     "superpowers-developing-for-claude-code@superpowers-marketplace": true,
     "typescript-lsp@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": true,
-    "hegel-skill@hegeldev": true
+    "hegel-skill@hegeldev": true,
+    "ruby-lsp@claude-plugins-official": true,
+    "jeans@jeans": true
   },
   "extraKnownMarketplaces": {
     "ranger": {
       "source": {
         "source": "github",
         "repo": "kejadlen/ranger"
-      }
+      },
+      "autoUpdate": true
     },
     "hegeldev": {
       "source": {
         "source": "github",
         "repo": "hegeldev/hegel-skill"
+      }
+    },
+    "jeans": {
+      "source": {
+        "source": "github",
+        "repo": "kejadlen/jeans"
       }
     }
   },
