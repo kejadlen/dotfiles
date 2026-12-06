@@ -25,13 +25,15 @@ Main bookmark: `main`. Don't commit directly to `main` — work on the `@` chang
 
 ## Task Tracking
 
-Tasks live in the `dotfiles` backlog, managed with the `ranger` CLI (see the `ranger` skill):
+Tasks are tagged `project:dotfiles`, managed with the `ranger` CLI (see the `ranger` skill):
 
 ```bash
-ranger task list --backlog dotfiles
-ranger task create --backlog dotfiles --state ready --description "..." "Title"
+ranger --default-filter project:dotfiles task list
+ranger --default-filter project:dotfiles task create --state ready --description "..." "Title"
 ranger comment add <key> "Comment body"
 ```
+
+Pass `--default-filter` rather than `--filter` when creating. If `RANGER_DEFAULT_FILTER` holds a `state:` term such as `-state:done`, `--filter` only narrows it, and ranger rejects `--state` alongside that term.
 
 ## Conventions
 
