@@ -150,7 +150,7 @@ margin = 1
 allowOverscroll = false
 alwaysCenterSingleColumn = true
 centerFocusedColumn = "onOverflow"
-containerPrimarySpanPresets = [0.3333333333333333, 0.6666666666666666, 0.9]
+containerPrimarySpanPresets = [0.3333333333333333, 0.6666666666666666, 0.95]
 edgeGaps = false
 infiniteLoop = false
 moveWindowStacksIntoColumn = true
@@ -222,6 +222,21 @@ gridColumn = 2
 gridRow = 0
 monitorDisplayUUID = "EB27B755-C9B5-480D-9611-FD4965C53D95"
 monitorName = "HP Z27"
+
+[[routing.arrangements.monitors]]
+gridColumn = 0
+gridRow = 0
+monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230"
+monitorName = "Built-in Retina Display"
+
+[[routing.arrangements]]
+id = "B5953595-922D-4A77-B4A9-4D45FABD392A"
+
+[[routing.arrangements.monitors]]
+gridColumn = 1
+gridRow = 0
+monitorDisplayUUID = "354E075B-8DCB-42E7-AC1D-FA9B45FF2AF0"
+monitorName = "55R615"
 
 [[routing.arrangements.monitors]]
 gridColumn = 0
@@ -343,12 +358,6 @@ id = "A44DA004-FD10-4CF9-B36F-B1B77A18487B"
 assignToWorkspace = "4"
 bundleId = "com.apple.Safari.WebApp.C5374ADA-B0C7-4F9D-9760-CAD955736CF1"
 id = "4EFD19A0-8D79-4180-B880-580C9B6E6C41"
-
-[[appRules]]
-bundleId = "com.apple.MobileSMS"
-id = "552FB77D-BF0E-4737-90A6-B5BC6986C579"
-minHeight = 320.0
-minWidth = 660.0
 
 [[appRules]]
 assignToWorkspace = "2"
@@ -1214,7 +1223,7 @@ name = "Built-in Retina Display"
 
 [[workspaces]]
 id = "AA035314-D919-41B6-BC72-1BE0D110F872"
-layoutType = "default"
+layoutType = "niri"
 name = "2"
 
 [workspaces.monitorAssignment]
@@ -1222,7 +1231,7 @@ type = "main"
 
 [[workspaces]]
 id = "DB86435F-9B3A-42F4-A39A-0DD8A5FA687E"
-layoutType = "niri"
+layoutType = "dwindle"
 name = "3"
 
 [workspaces.monitorAssignment]
@@ -1250,8 +1259,20 @@ type = "main"
 
 [[workspaces]]
 id = "AFA00F28-EF7D-4BE1-A801-CF3D82EB44A7"
-layoutType = "niri"
+layoutType = "dwindle"
 name = "6"
 
 [workspaces.monitorAssignment]
 type = "main"
+
+[[workspaces]]
+id = "3DFB8B13-2172-4079-BA15-3EA5AB8C2BDF"
+layoutType = "dwindle"
+name = "7"
+
+[workspaces.monitorAssignment]
+type = "specificDisplay"
+
+[workspaces.monitorAssignment.output]
+displayUUID = "354E075B-8DCB-42E7-AC1D-FA9B45FF2AF0"
+name = "55R615"
