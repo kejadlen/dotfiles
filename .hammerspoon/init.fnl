@@ -88,6 +88,9 @@
 
 (watch-omniwm)
 
+(let [{: start} (require :pidless-apps)]
+  (set _G.pidless-apps-watcher (start)))
+
 ;;; wm
 
 (let [{: init : step} (require :wm)]
