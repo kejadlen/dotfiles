@@ -239,6 +239,8 @@ llvm-cov show -object bin1 -object bin2 --instr-profile=merged.profdata
 
 **Dead code appears uncovered**: Unreachable code still gets instrumented. If coverage matters, delete dead code rather than excluding it.
 
+**grcov can't find LLVM outside rustup**: grcov looks only in rustup's `llvm-tools` component, not on PATH, so a Nix toolchain needs `--llvm-path`. `coverage.sh` passes `$LLVM_PATH` through; in a flake, set `LLVM_PATH = "${pkgs.rustc.llvmPackages.llvm}/bin"`, the LLVM rustc was built with. When grcov can't find the tools it logs an error but exits 0 with an empty report, which the script's fresh-scaffold "no coverable lines" pass then accepts. Once the crate has code, replace that pass with a failure.
+
 **Stale incremental artifacts with grcov**: Incremental compilation reuses old object files with outdated debug info, causing grcov to report phantom uncovered lines. Use a separate `CARGO_TARGET_DIR` for coverage builds so instrumented and non-instrumented artifacts never mix.
 
 **Proc macros and build scripts**: Not instrumented by default. Use `--include-build-script` if needed. When using `--no-rustc-wrapper` with `--target`, proc macros won't show coverage.
@@ -248,6 +250,8 @@ llvm-cov show -object bin1 -object bin2 --instr-profile=merged.profdata
 **Branch coverage is not practical yet**: Requires nightly. `--branch` enables it but LLVM's branch instrumentation doesn't map well to Rust's control flow — match arms, closures, `?` operator, and trait dispatch all produce misleading branch counts. False negatives are common enough that branch coverage targets create busywork rather than catching real gaps. Stick to line coverage for now.
 
 **Phantom uncovered lines from `assert!` format strings**: Custom format strings in test assertions (e.g., `assert!(x, "expected {x}")`) create branches that only execute on failure, showing as uncovered. Either omit custom messages or exclude the test file from the report.
+
+**Uncovered `tracing` arguments**: With no subscriber installed, as in tests, `tracing::info!` and friends skip evaluating their arguments, so an argument that `rustfmt` wraps onto its own line shows as uncovered. Build the message first (`let message = …; tracing::warn!("{message}")`), and test it through a function that returns it. To check the level too, log through one function and capture it with `tracing::subscriber::with_default`, writing to a `Box::leak`ed `Mutex<Vec<u8>>` through `move || logged.make_writer()`.
 
 ## Achieving 100% line coverage
 

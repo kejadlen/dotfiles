@@ -233,6 +233,10 @@ git ls-remote https://github.com/<owner>/<repo> <tag> | cut -f1
 `cargo fmt --check` instead of `just fmt` — CI should fail on
 unformatted code, not silently fix it.
 
+Clippy's lints differ between toolchains: a nightly `just clippy` can pass
+code that CI's stable clippy rejects (`manual_is_multiple_of` on
+`len % 3 == 0` was one). Before pushing, lint with the toolchain CI uses.
+
 ## Testing
 
 Unit tests live in each module, using `tempfile` for isolation when

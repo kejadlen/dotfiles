@@ -23,8 +23,14 @@ main() {
     rm -rf "$TARGET_DIR"
     cargo test --workspace --quiet
 
+    # grcov finds rustup's llvm-tools on its own; elsewhere, LLVM_PATH names the bin directory.
+    local llvm_path=()
+    if [[ -n "${LLVM_PATH-}" ]]; then
+        llvm_path=(--llvm-path "$LLVM_PATH")
+    fi
+
     local report
-    report=$(grcov "$TARGET_DIR/profraw" \
+    report=$(grcov "$TARGET_DIR/profraw" ${llvm_path[@]+"${llvm_path[@]}"} \
         --binary-path "./$TARGET_DIR/debug/" \
         --source-dir . \
         --output-types covdir \
