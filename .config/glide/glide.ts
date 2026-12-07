@@ -96,10 +96,7 @@ glide.autocmds.create("UrlEnter", { hostname: "mail.google.com" }, async () => {
   });
 });
 
-// new reddit is bad (but old.reddit.com doesn't serve media paths), and reddit
-// belongs in the Social container. Intercept at the network level so the
-// new-reddit interstitial never loads.
-type ContainerName = "Social";
+type ContainerName = "Social" | "Google";
 
 const containerStoreIds = new Map<ContainerName, string>();
 
@@ -113,8 +110,9 @@ async function containerStoreId(name: ContainerName): Promise<string | null> {
   return storeId;
 }
 
-// Prime the cache so the webRequest listener below can branch synchronously.
+// Prime the cache so the webRequest listeners below can branch synchronously.
 void containerStoreId("Social");
+void containerStoreId("Google");
 
 type MoveResult = "moved" | "already" | "missing";
 
@@ -152,38 +150,52 @@ async function moveToContainer(
   }
 }
 
-listen(
-  browser.webRequest.onBeforeRequest,
-  (details) => {
-    const url = new URL(details.url);
+// Load matching top-level navigations only in the named container, rewritten
+// by `rewrite`. Intercept at the network level so nothing loads in the wrong
+// container first.
+function pinToContainer(
+  name: ContainerName,
+  urls: string[],
+  rewrite: (url: URL) => void = () => {},
+) {
+  listen(
+    browser.webRequest.onBeforeRequest,
+    (details) => {
+      const url = new URL(details.url);
+      rewrite(url);
+      const target = url.toString();
+      const redirect = target === details.url ? undefined : { redirectUrl: target };
 
-    // old reddit doesn't serve /media paths
-    if (url.hostname !== "old.reddit.com" && !url.pathname.startsWith("/media")) {
-      url.hostname = "old.reddit.com";
-    }
-    const target = url.toString();
+      const storeId = containerStoreIds.get(name);
+      if (storeId && details.cookieStoreId === storeId) return redirect;
 
-    const socialId = containerStoreIds.get("Social");
-    if (socialId && details.cookieStoreId === socialId) {
-      return target === details.url ? undefined : { redirectUrl: target };
-    }
+      const { notify } = glide.g["dev.kejadlen"]!;
+      void moveToContainer(name, details.tabId, target).then(
+        (result) => {
+          if (result === "missing") notify(`no "${name}" container found`);
+        },
+        (err) => notify(`moving to "${name}": ${err instanceof Error ? err.message : String(err)}`),
+      );
 
-    // Reopen in the Social container rather than load here.
-    void moveToContainer("Social", details.tabId, target).then((result) => {
-      if (result === "missing") {
-        glide.g["dev.kejadlen"]!.notify('reddit: no "Social" container found');
-      }
-    });
+      // Cancel only once the container is known to exist — a missing one
+      // leaves the page readable instead of canceled. Until the cache warms,
+      // still apply the rewrite.
+      if (storeId) return { cancel: true };
+      return redirect;
+    },
+    { urls, types: ["main_frame"] },
+    ["blocking"]
+  );
+}
 
-    // Cancel only once the container is known to exist — a missing one
-    // leaves the page readable instead of canceled. Until the cache warms,
-    // redirect so the navigation still lands on old reddit.
-    if (socialId) return { cancel: true };
-    return target === details.url ? undefined : { redirectUrl: target };
-  },
-  { urls: ["*://*.reddit.com/*"], types: ["main_frame"] },
-  ["blocking"]
-);
+// new reddit is bad, but old.reddit.com doesn't serve /media paths.
+pinToContainer("Social", ["*://*.reddit.com/*"], (url) => {
+  if (url.hostname !== "old.reddit.com" && !url.pathname.startsWith("/media")) {
+    url.hostname = "old.reddit.com";
+  }
+});
+
+pinToContainer("Google", ["*://*.youtube.com/*"]);
 
 // strip tracking params (rewrites the request before it fires, no reload)
 // forEach avoids Symbol.iterator, which Xray vision denies on cross-compartment values.
