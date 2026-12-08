@@ -188,9 +188,11 @@ function pinToContainer(
   );
 }
 
-// new reddit is bad, but old.reddit.com doesn't serve /media paths.
+// new reddit is bad, but old.reddit.com doesn't serve /media paths or resolve
+// /s/ share links, which redirect to a /comments/ path that gets rewritten.
+const newRedditOnly = /^\/(?:media|(?:r|u|user)\/[^/]+\/s\/)/;
 pinToContainer("Social", ["*://*.reddit.com/*"], (url) => {
-  if (url.hostname !== "old.reddit.com" && !url.pathname.startsWith("/media")) {
+  if (url.hostname !== "old.reddit.com" && !newRedditOnly.test(url.pathname)) {
     url.hostname = "old.reddit.com";
   }
 });
