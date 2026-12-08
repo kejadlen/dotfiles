@@ -77,6 +77,40 @@ patches instead. When `jj interdiff --from <change>/1 --to <change>/0 --stat`
 is empty, keep the rebased copy: `jj bookmark set <bookmark> -r <commit id of
 /0>`, then abandon `/1` by commit ID.
 
+`jj converge` (jj 0.47+) automates this. It replaces a change's divergent
+revisions with one solution, rebases their descendants onto it, and moves
+local bookmarks along. Try it before the manual recipes:
+
+```
+jj converge -r '<change>' --no-interactive   # a bare run prompts and hangs Bash
+jj op show -p                                # review what it chose; `jj undo` if wrong
+```
+
+Its solution can still carry file conflicts, so run `jj log -r 'conflicts()'`
+afterward. Fall back to the diffs above when its heuristics print a warning
+instead of a solution.
+
+**A megamerge can silently lose a branch when another machine reorders
+history.** If a branch reached `mm` only *through* another commit — say `main`
+was stacked on top of `work` — and the remote moves `main` beneath `work`, the
+fetch rebuilds `mm` on the new `main` and `work` drops out of its ancestry.
+Commits above `mm` then conflict on files `work` added (a "2-sided conflict
+including 1 deletion" whose deleting side is `mm` itself). Compare parent sets
+before resolving anything:
+
+```
+jj log -r 'parents(<old-mm-commit-id>)' --no-graph -T 'change_id.short() ++ "\n"'
+jj diff --from <old-mm-commit-id> --to mm --stat   # whole features vanishing = lost parent
+```
+
+The fix is repointing the megamerge, not resolving text: `jj rebase -s mm -o
+<parent> -o <parent> -o <lost-branch>`. Before that rebase, check `jj st` for
+machine-local files the lost branch's ignore rules used to hide — the snapshot
+after the loss tracks them in `@`, and the rebase would then conflict on them
+or let a later commit carry them out. Back them up with `cp -a` (they are often
+symlinks), `jj restore` just those paths, rebase, and copy them back; `jj st`
+should no longer list them.
+
 ## Step 1 — Pick the revision and the mechanism
 
 If `$ARGUMENTS` contains a change ID, use it as the conflicted revision.
