@@ -4,54 +4,54 @@
   "name": "ranger",
   "platforms": {
     "macos-aarch64": {
-      "size": 3285247,
+      "size": 3283819,
       "hash": "blake3",
-      "digest": "f0930f62ccb3c658e0e5bc2619c6ff558c4c43b4bc365d3c73810c153003a7b3",
+      "digest": "ba761ef1e31032686954c0b08b0f1c766f90c15d08fcb69e087091cf61b4d918",
       "path": "ranger",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-05+9aa5686/ranger-aarch64-apple-darwin.tar.gz"
+          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06+1bbce99/ranger-aarch64-apple-darwin.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/ranger",
-          "tag": "v2026-12-05+9aa5686",
+          "tag": "v2026-12-06+1bbce99",
           "name": "ranger-aarch64-apple-darwin.tar.gz"
         }
       ],
       "format": "tar.gz"
     },
     "linux-aarch64": {
-      "size": 3674456,
+      "size": 3674102,
       "hash": "blake3",
-      "digest": "33bf9df7e3d1d9ce3e00cde670d0238ae1fda56b62f6b9d1e3deb61c75c39162",
+      "digest": "1b584f7696399a269792346d5498b91eb4966d2af6520965249cfdc0e9b7989f",
       "path": "ranger",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-05+9aa5686/ranger-aarch64-unknown-linux-musl.tar.gz"
+          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06+1bbce99/ranger-aarch64-unknown-linux-musl.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/ranger",
-          "tag": "v2026-12-05+9aa5686",
+          "tag": "v2026-12-06+1bbce99",
           "name": "ranger-aarch64-unknown-linux-musl.tar.gz"
         }
       ],
       "format": "tar.gz"
     },
     "linux-x86_64": {
-      "size": 3762446,
+      "size": 3761059,
       "hash": "blake3",
-      "digest": "2d9a096786c5d0c7e3df9eec752378333aed5f1cbaed6349da70d199a526ca88",
+      "digest": "c3d40eadf12394c867850bedfa662453cb0715c95626cb2d03d6c1168600e9ee",
       "path": "ranger",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-05+9aa5686/ranger-x86_64-unknown-linux-musl.tar.gz"
+          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06+1bbce99/ranger-x86_64-unknown-linux-musl.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/ranger",
-          "tag": "v2026-12-05+9aa5686",
+          "tag": "v2026-12-06+1bbce99",
           "name": "ranger-x86_64-unknown-linux-musl.tar.gz"
         }
       ],
