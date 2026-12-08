@@ -6,10 +6,6 @@ profile "pi"
 // Apple's `container` CLI instead of Docker; needs `container system start`.
 runtime "apple"
 
-// Tools come from flake.nix here (the harness) layered over each repo's
-// devShell, instead of the base image and .ramekin/Dockerfile.
-toolchain "nix"
-
 // Pi against Amazon Bedrock. Pi selects the provider by flag (no env
 // equivalent); the model is left to pi at run time. AWS creds come from an
 // SSO profile — fill in the placeholders and `aws sso login` on the host.
