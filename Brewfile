@@ -55,6 +55,7 @@ cask "keyboardcleantool"
 cask "obsidian"
 cask "orbstack"
 cask "sf-symbols"
+cask "tuna"
 
 # TODO Don't assume shared Apple accounts
 # mas "1Password for Safari", id: 1569813296
