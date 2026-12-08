@@ -9,6 +9,8 @@
 
 # Git won't look inside an ignored directory, so un-ignoring the
 # directory and its contents are both required.
+!commands/
+!commands/**
 !hooks/
 !hooks/**
 !output-styles/
