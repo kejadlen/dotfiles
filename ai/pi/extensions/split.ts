@@ -49,6 +49,7 @@ export default function (pi: ExtensionAPI) {
 				"run",
 				...placement,
 				"-c", ctx.cwd,
+				"--label", "shell",
 				"--", "pi", "--fork", sessionFile,
 			]);
 			if (result.code !== 0) {
