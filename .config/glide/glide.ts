@@ -114,12 +114,20 @@ async function containerStoreId(name: ContainerName): Promise<string | null> {
 void containerStoreId("Social");
 void containerStoreId("Google");
 
-type MoveResult = "moved" | "already" | "missing";
+type MoveResult = "moving" | "already" | "missing";
 
 // A tab's container is fixed at creation, so "moving" it means reopening the
 // URL in a new container tab and dropping the original. Concurrent moves on
 // the same tab collapse — the listener can fire twice for one navigation.
 const movesInProgress = new Set<number>();
+
+const MOVE_TIMEOUT_MS = 10_000;
+
+function reportMoveError(name: ContainerName, tabId: number, err: unknown) {
+  console.error(`moving tab ${tabId} to "${name}"`, err);
+  const message = err instanceof Error ? err.message : String(err);
+  glide.g["dev.kejadlen"]!.notify(`moving to "${name}": ${message}`);
+}
 
 async function moveToContainer(
   name: ContainerName,
@@ -128,6 +136,7 @@ async function moveToContainer(
 ): Promise<MoveResult> {
   if (movesInProgress.has(tabId)) return "already";
   movesInProgress.add(tabId);
+  let moving = false;
   try {
     const storeId = await containerStoreId(name);
     if (!storeId) return "missing";
@@ -135,18 +144,40 @@ async function moveToContainer(
     const tab = await browser.tabs.get(tabId);
     if (tab.cookieStoreId === storeId) return "already";
 
-    await browser.tabs.create({
+    // Mutations outside the current window never settle, and a link opened
+    // from another app lands while Glide isn't current. So don't await
+    // tabs.create: drop the original once its replacement shows up.
+    const finish = () => {
+      clearTimeout(timeout);
+      browser.tabs.onCreated.removeListener(onCreated);
+      movesInProgress.delete(tabId);
+    };
+    const onCreated = (created: Browser.Tabs.Tab) => {
+      if (created.cookieStoreId !== storeId || created.windowId !== tab.windowId) return;
+      finish();
+      void browser.tabs.remove(tabId);
+    };
+    const timeout = setTimeout(() => {
+      finish();
+      glide.g["dev.kejadlen"]!.notify(`moving to "${name}" timed out`);
+    }, MOVE_TIMEOUT_MS);
+    browser.tabs.onCreated.addListener(onCreated);
+    moving = true;
+
+    browser.tabs.create({
       url: url ?? tab.url,
       cookieStoreId: storeId,
       windowId: tab.windowId,
       index: tab.index,
       active: tab.active,
       pinned: tab.pinned,
+    }).catch((err) => {
+      finish();
+      reportMoveError(name, tabId, err);
     });
-    await browser.tabs.remove(tabId);
-    return "moved";
+    return "moving";
   } finally {
-    movesInProgress.delete(tabId);
+    if (!moving) movesInProgress.delete(tabId);
   }
 }
 
@@ -174,7 +205,7 @@ function pinToContainer(
         (result) => {
           if (result === "missing") notify(`no "${name}" container found`);
         },
-        (err) => notify(`moving to "${name}": ${err instanceof Error ? err.message : String(err)}`),
+        (err) => reportMoveError(name, details.tabId, err),
       );
 
       // Cancel only once the container is known to exist — a missing one
