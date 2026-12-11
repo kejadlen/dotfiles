@@ -62,7 +62,7 @@
 (set vim.o.hlsearch true)
 (vim.keymap.set :n :<leader>/ ":nohlsearch<cr>")
 (let [group (nvim-create-augroup :nvim-hl-on-yank {})
-      callback #(vim.highlight.on_yank {:higroup :Search :timeout 100})]
+      callback #(vim.hl.hl_op {:higroup :Search :timeout 100})]
   (nvim-create-autocmd :TextYankPost {: callback : group}))
 
 ;; non-shifted shortcuts for moving the cursor to the start/end of the current line
