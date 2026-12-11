@@ -14,13 +14,53 @@ namespace :dotslash do
     nil
   end
 
-  # The block receives the tag and returns a hash of DotSlash platform to
-  # asset name. A `path` proc receives each asset name.
-  def update_dotslash_release(name:, repo:, path: name, tag: nil, &assets)
+  # Writes bin/<name> from either `dotslash:`, a DotSlash file the release
+  # publishes, or `assets:`, a lambda from the tag to a hash of DotSlash
+  # platform to asset name. `path:` goes only with `assets:`: the executable
+  # inside each asset, or a lambda from the asset name to it.
+  def update_dotslash_release(name:, repo:, tag: nil, **source)
     unless tag
       tag = JSON.parse(`gh release view --repo #{repo} --json tagName`)["tagName"]
     end
 
+    contents = case source
+               in { dotslash: String => asset, **nil }
+                 download_dotslash(repo:, tag:, asset:)
+               in { assets: Proc => assets, path: String | Proc => path, **nil }
+                 generate_dotslash(name:, repo:, tag:, assets:, path:)
+               in { assets: Proc => assets, **nil }
+                 generate_dotslash(name:, repo:, tag:, assets:, path: name)
+               else
+                 raise ArgumentError, "#{name}: pass dotslash:, or assets: with an optional path:, not #{source}"
+               end
+
+    file = "bin/#{name}"
+    previous_tag = dotslash_tag(file)
+    unchanged = File.exist?(file) && File.read(file) == contents
+    File.write(file, contents) unless unchanged
+
+    puts(if previous_tag.nil?
+           "#{name}: added #{tag}"
+         elsif unchanged
+           "#{name}: up to date (#{tag})"
+         elsif previous_tag == tag
+           "#{name}: regenerated (#{tag})"
+         else
+           "#{name}: #{previous_tag} → #{tag}"
+         end)
+  end
+
+  def download_dotslash(repo:, tag:, asset:)
+    contents = `gh release download #{tag} --repo #{repo} --pattern #{asset} --output -`
+    raise "downloading #{asset} from #{repo} #{tag} failed" unless $?.success?
+    unless contents.start_with?("#!/usr/bin/env dotslash")
+      raise "#{asset} in #{repo} #{tag} is not a DotSlash file"
+    end
+
+    contents
+  end
+
+  def generate_dotslash(name:, repo:, tag:, assets:, path:)
     platforms = assets.call(tag).transform_values do |asset_name|
       url = "https://github.com/#{repo}/releases/download/#{tag}/#{asset_name}"
       output = `dotslash -- create-url-entry #{url}`
@@ -42,245 +82,192 @@ namespace :dotslash do
       platform
     end
 
-    dotslash = { name: name, platforms: platforms }
-
-    file = "bin/#{name}"
-    previous_tag = dotslash_tag(file)
-    contents = "#!/usr/bin/env dotslash\n\n#{JSON.pretty_generate(dotslash)}\n"
-    unchanged = File.exist?(file) && File.read(file) == contents
-    File.write(file, contents) unless unchanged
-
-    puts(if previous_tag.nil?
-           "#{name}: added #{tag}"
-         elsif unchanged
-           "#{name}: up to date (#{tag})"
-         elsif previous_tag == tag
-           "#{name}: regenerated (#{tag})"
-         else
-           "#{name}: #{previous_tag} → #{tag}"
-         end)
+    "#!/usr/bin/env dotslash\n\n#{JSON.pretty_generate({ name:, platforms: })}\n"
   end
 
   desc "Update jq"
   task(:jq) do
-    update_dotslash_release(name: "jq", repo: "jqlang/jq") do
+    update_dotslash_release(name: "jq", repo: "jqlang/jq", assets: ->(_tag) {
       {
         "macos-aarch64" => "jq-macos-arm64",
         "linux-aarch64" => "jq-linux-arm64",
         "linux-x86_64" => "jq-linux-amd64",
       }
-    end
+    })
   end
 
   desc "Update jj"
   task(:jj) do
-    update_dotslash_release(name: "jj", repo: "jj-vcs/jj") do |tag|
+    update_dotslash_release(name: "jj", repo: "jj-vcs/jj", assets: ->(tag) {
       {
         "macos-aarch64" => "jj-#{tag}-aarch64-apple-darwin.tar.gz",
         "linux-aarch64" => "jj-#{tag}-aarch64-unknown-linux-musl.tar.gz",
         "linux-x86_64" => "jj-#{tag}-x86_64-unknown-linux-musl.tar.gz",
       }
-    end
+    })
   end
 
   desc "Update just"
   task(:just) do
-    update_dotslash_release(name: "just", repo: "casey/just") do |tag|
+    update_dotslash_release(name: "just", repo: "casey/just", assets: ->(tag) {
       {
         "macos-aarch64" => "just-#{tag}-aarch64-apple-darwin.tar.gz",
         "linux-aarch64" => "just-#{tag}-aarch64-unknown-linux-musl.tar.gz",
         "linux-x86_64" => "just-#{tag}-x86_64-unknown-linux-musl.tar.gz",
       }
-    end
+    })
   end
 
   desc "Update fzf"
   task(:fzf) do
-    update_dotslash_release(name: "fzf", repo: "junegunn/fzf") do |tag|
+    update_dotslash_release(name: "fzf", repo: "junegunn/fzf", assets: ->(tag) {
       version = tag.delete_prefix("v")
       {
         "macos-aarch64" => "fzf-#{version}-darwin_arm64.tar.gz",
         "linux-aarch64" => "fzf-#{version}-linux_arm64.tar.gz",
         "linux-x86_64" => "fzf-#{version}-linux_amd64.tar.gz",
       }
-    end
+    })
   end
 
   desc "Update zizmor"
   task(:zizmor) do
-    update_dotslash_release(name: "zizmor", repo: "zizmorcore/zizmor") do
+    update_dotslash_release(name: "zizmor", repo: "zizmorcore/zizmor", assets: ->(_tag) {
       {
         "macos-aarch64" => "zizmor-aarch64-apple-darwin.tar.gz",
         "linux-aarch64" => "zizmor-aarch64-unknown-linux-gnu.tar.gz",
         "linux-x86_64" => "zizmor-x86_64-unknown-linux-gnu.tar.gz",
       }
-    end
+    })
   end
 
   desc "Update sops"
   task(:sops) do
-    update_dotslash_release(name: "sops", repo: "getsops/sops") do |tag|
+    update_dotslash_release(name: "sops", repo: "getsops/sops", assets: ->(tag) {
       {
         "macos-aarch64" => "sops-#{tag}.darwin.arm64",
         "linux-aarch64" => "sops-#{tag}.linux.arm64",
         "linux-x86_64" => "sops-#{tag}.linux.amd64",
       }
-    end
+    })
   end
 
-  age_assets = lambda do |tag|
+  age_assets = ->(tag) {
     {
       "macos-aarch64" => "age-#{tag}-darwin-arm64.tar.gz",
       "linux-aarch64" => "age-#{tag}-linux-arm64.tar.gz",
       "linux-x86_64" => "age-#{tag}-linux-amd64.tar.gz",
     }
-  end
+  }
 
   desc "Update age"
   task(:age) do
-    update_dotslash_release(name: "age", repo: "FiloSottile/age", path: "age/age", &age_assets)
+    update_dotslash_release(name: "age", repo: "FiloSottile/age", assets: age_assets, path: "age/age")
   end
 
   desc "Update age-keygen"
   task("age-keygen") do
-    update_dotslash_release(name: "age-keygen", repo: "FiloSottile/age", path: "age/age-keygen", &age_assets)
+    update_dotslash_release(name: "age-keygen", repo: "FiloSottile/age", assets: age_assets, path: "age/age-keygen")
   end
 
   desc "Update tree-sitter"
   task(:tree_sitter) do
-    update_dotslash_release(name: "tree-sitter", repo: "tree-sitter/tree-sitter") do
+    update_dotslash_release(name: "tree-sitter", repo: "tree-sitter/tree-sitter", assets: ->(_tag) {
       {
         "macos-aarch64" => "tree-sitter-macos-arm64.gz",
         "linux-aarch64" => "tree-sitter-linux-arm64.gz",
         "linux-x86_64" => "tree-sitter-linux-x64.gz",
       }
-    end
+    })
   end
 
   desc "Update ramekin"
   task(:ramekin) do
-    update_dotslash_release(name: "ramekin", repo: "kejadlen/ramekin") do
-      {
-        "macos-aarch64" => "ramekin-aarch64-apple-darwin.tar.gz",
-        "linux-aarch64" => "ramekin-aarch64-unknown-linux-musl.tar.gz",
-        "linux-x86_64" => "ramekin-x86_64-unknown-linux-musl.tar.gz",
-      }
-    end
+    update_dotslash_release(name: "ramekin", repo: "kejadlen/ramekin", dotslash: "ramekin")
   end
 
   desc "Update cq"
   task(:cq) do
-    update_dotslash_release(name: "cq", repo: "technicalpickles/cq", path: ->(asset) { "#{asset.delete_suffix(".tar.gz")}/cq" }) do |tag|
-      version = tag.delete_prefix("v")
-      {
-        "macos-aarch64" => "cq-#{version}-aarch64-apple-darwin.tar.gz",
-        "linux-aarch64" => "cq-#{version}-aarch64-unknown-linux-gnu.tar.gz",
-        "linux-x86_64" => "cq-#{version}-x86_64-unknown-linux-gnu.tar.gz",
-      }
-    end
+    update_dotslash_release(name: "cq", repo: "technicalpickles/cq", dotslash: "cq")
   end
 
   desc "Update gh"
   task(:gh) do
     path = ->(asset) { "#{asset.delete_suffix(".tar.gz").delete_suffix(".zip")}/bin/gh" }
-    update_dotslash_release(name: "gh", repo: "cli/cli", path:) do |tag|
+    update_dotslash_release(name: "gh", repo: "cli/cli", path:, assets: ->(tag) {
       version = tag.delete_prefix("v")
       {
         "macos-aarch64" => "gh_#{version}_macOS_arm64.zip",
         "linux-aarch64" => "gh_#{version}_linux_arm64.tar.gz",
         "linux-x86_64" => "gh_#{version}_linux_amd64.tar.gz",
       }
-    end
+    })
   end
 
   desc "Update ranger"
   task(:ranger) do
-    update_dotslash_release(name: "ranger", repo: "kejadlen/ranger") do
-      {
-        "macos-aarch64" => "ranger-aarch64-apple-darwin.tar.gz",
-        "linux-aarch64" => "ranger-aarch64-unknown-linux-musl.tar.gz",
-        "linux-x86_64" => "ranger-x86_64-unknown-linux-musl.tar.gz",
-      }
-    end
+    update_dotslash_release(name: "ranger", repo: "kejadlen/ranger", dotslash: "ranger")
   end
 
   desc "Update frork"
   task(:frork) do
-    update_dotslash_release(name: "frork", repo: "kejadlen/frork") do
-      {
-        "macos-aarch64" => "frork-aarch64-apple-darwin.tar.gz",
-        "linux-aarch64" => "frork-aarch64-unknown-linux-gnu.tar.gz",
-        "linux-x86_64" => "frork-x86_64-unknown-linux-gnu.tar.gz",
-      }
-    end
+    update_dotslash_release(name: "frork", repo: "kejadlen/frork", dotslash: "frork")
   end
 
   desc "Update zoxide"
   task(:zoxide) do
-    update_dotslash_release(name: "zoxide", repo: "ajeetdsouza/zoxide") do |tag|
+    update_dotslash_release(name: "zoxide", repo: "ajeetdsouza/zoxide", assets: ->(tag) {
       version = tag.delete_prefix("v")
       {
         "macos-aarch64" => "zoxide-#{version}-aarch64-apple-darwin.tar.gz",
         "linux-aarch64" => "zoxide-#{version}-aarch64-unknown-linux-musl.tar.gz",
         "linux-x86_64" => "zoxide-#{version}-x86_64-unknown-linux-musl.tar.gz",
       }
-    end
+    })
   end
 
   desc "Update prime-agent"
   task(:"prime-agent") do
-    update_dotslash_release(name: "prime-agent", repo: "PrimeIntellect-ai/prime-agent") do |tag|
+    update_dotslash_release(name: "prime-agent", repo: "PrimeIntellect-ai/prime-agent", assets: ->(tag) {
       version = tag.delete_prefix("v")
       {
         "macos-aarch64" => "prime-agent-#{version}-darwin-arm64.tar.gz",
         "linux-aarch64" => "prime-agent-#{version}-linux-arm64.tar.gz",
         "linux-x86_64" => "prime-agent-#{version}-linux-x64.tar.gz",
       }
-    end
+    })
   end
 
   desc "Update yt-dlp"
   task(:"yt-dlp") do
-    update_dotslash_release(name: "yt-dlp", repo: "yt-dlp/yt-dlp") do
+    update_dotslash_release(name: "yt-dlp", repo: "yt-dlp/yt-dlp", assets: ->(_tag) {
       {
         "macos-aarch64" => "yt-dlp_macos",
         "linux-aarch64" => "yt-dlp_musllinux_aarch64",
         "linux-x86_64" => "yt-dlp_musllinux",
       }
-    end
+    })
   end
 
   desc "Update direnv"
   task(:direnv) do
-    update_dotslash_release(name: "direnv", repo: "direnv/direnv") do
+    update_dotslash_release(name: "direnv", repo: "direnv/direnv", assets: ->(_tag) {
       {
         "macos-aarch64" => "direnv.darwin-arm64",
         "linux-aarch64" => "direnv.linux-arm64",
         "linux-x86_64" => "direnv.linux-amd64",
       }
-    end
+    })
   end
 
   desc "Update viri"
   task(:viri) do
-    update_dotslash_release(name: "viri", repo: "kejadlen/viridian") do
-      {
-        "macos-aarch64" => "viri-aarch64-apple-darwin.tar.gz",
-        "linux-aarch64" => "viri-aarch64-unknown-linux-musl.tar.gz",
-        "linux-x86_64" => "viri-x86_64-unknown-linux-musl.tar.gz",
-      }
-    end
+    update_dotslash_release(name: "viri", repo: "kejadlen/viridian", dotslash: "viri")
   end
 
   desc "Update jeans"
   task(:jeans) do
-    update_dotslash_release(name: "jeans", repo: "kejadlen/jeans") do
-      {
-        "macos-aarch64" => "jeans-aarch64-apple-darwin.tar.gz",
-        "linux-aarch64" => "jeans-aarch64-unknown-linux-gnu.tar.gz",
-        "linux-x86_64" => "jeans-x86_64-unknown-linux-gnu.tar.gz",
-      }
-    end
+    update_dotslash_release(name: "jeans", repo: "kejadlen/jeans", dotslash: "jeans")
   end
 
   desc "Update all dotslash files"

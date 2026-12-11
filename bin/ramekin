@@ -4,58 +4,58 @@
   "name": "ramekin",
   "platforms": {
     "macos-aarch64": {
-      "size": 1564869,
+      "size": 1557466,
       "hash": "blake3",
-      "digest": "a61e0caea6d8418ab5b0b28d36e8e2e4c5d618a9e7f07ae2a3b725842555f65c",
+      "digest": "d704163f0d7b6f97ef10695ee9572badd8f8b6ad772775d7a27c46b14b344adc",
+      "format": "tar.gz",
       "path": "ramekin",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ramekin/releases/download/v2026-11-30-0353+ae2150b/ramekin-aarch64-apple-darwin.tar.gz"
+          "url": "https://github.com/kejadlen/ramekin/releases/download/v2026-12-05-1447%2B176fb53/ramekin-aarch64-apple-darwin.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/ramekin",
-          "tag": "v2026-11-30-0353+ae2150b",
+          "tag": "v2026-12-05-1447+176fb53",
           "name": "ramekin-aarch64-apple-darwin.tar.gz"
         }
-      ],
-      "format": "tar.gz"
-    },
-    "linux-aarch64": {
-      "size": 1740930,
-      "hash": "blake3",
-      "digest": "d3d0c1f6af9b9df29dcaec8c8c125d6f83aff231fff27b96157136ce7731b6a9",
-      "path": "ramekin",
-      "providers": [
-        {
-          "url": "https://github.com/kejadlen/ramekin/releases/download/v2026-11-30-0353+ae2150b/ramekin-aarch64-unknown-linux-musl.tar.gz"
-        },
-        {
-          "type": "github-release",
-          "repo": "https://github.com/kejadlen/ramekin",
-          "tag": "v2026-11-30-0353+ae2150b",
-          "name": "ramekin-aarch64-unknown-linux-musl.tar.gz"
-        }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-x86_64": {
-      "size": 1814081,
+      "size": 1807307,
       "hash": "blake3",
-      "digest": "ec9c418a0572f79c4d2723fa153b45410ec5a4ae5274e80f474243e2c2d3c77a",
+      "digest": "76a43bb7dd877de9c1d57614e9f2d3844229dcbe19bed852853376febc1bfe55",
+      "format": "tar.gz",
       "path": "ramekin",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ramekin/releases/download/v2026-11-30-0353+ae2150b/ramekin-x86_64-unknown-linux-musl.tar.gz"
+          "url": "https://github.com/kejadlen/ramekin/releases/download/v2026-12-05-1447%2B176fb53/ramekin-x86_64-unknown-linux-musl.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/ramekin",
-          "tag": "v2026-11-30-0353+ae2150b",
+          "tag": "v2026-12-05-1447+176fb53",
           "name": "ramekin-x86_64-unknown-linux-musl.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
+    },
+    "linux-aarch64": {
+      "size": 1732319,
+      "hash": "blake3",
+      "digest": "531dbf2c44fee820a737979ab59ef2239961cffee71363ca564967a6b0c6051e",
+      "format": "tar.gz",
+      "path": "ramekin",
+      "providers": [
+        {
+          "url": "https://github.com/kejadlen/ramekin/releases/download/v2026-12-05-1447%2B176fb53/ramekin-aarch64-unknown-linux-musl.tar.gz"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/kejadlen/ramekin",
+          "tag": "v2026-12-05-1447+176fb53",
+          "name": "ramekin-aarch64-unknown-linux-musl.tar.gz"
+        }
+      ]
     }
   }
 }

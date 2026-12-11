@@ -18,19 +18,25 @@ In the `dotslash` namespace, add a task that calls the helper, then list `<name>
 ```ruby
 desc "Update jj"
 task(:jj) do
-  update_dotslash_release(name: "jj", repo: "jj-vcs/jj") do |tag|
+  update_dotslash_release(name: "jj", repo: "jj-vcs/jj", assets: ->(tag) {
     {
       "macos-aarch64" => "jj-#{tag}-aarch64-apple-darwin.tar.gz",
       "linux-aarch64" => "jj-#{tag}-aarch64-unknown-linux-musl.tar.gz",
       "linux-x86_64" => "jj-#{tag}-x86_64-unknown-linux-musl.tar.gz",
     }
-  end
+  })
 end
 ```
 
-The block receives the resolved tag and returns a hash of DotSlash platform to asset filename. Ignore the tag when the names are fixed, or interpolate it (as above). Leave out a platform upstream doesn't publish. On Linux, prefer a `musl` asset over `gnu` when both exist, since it's statically linked and runs regardless of the host's glibc.
+When the release publishes its own DotSlash file (check its assets with `gh release view --repo owner/repo --json assets`), pass its asset name as `dotslash:` instead of `assets:`. The helper writes that file to `bin/<name>` as is. Passing both, or neither, raises `ArgumentError`:
 
-Pass `path:` when the executable sits inside an archive subdirectory; it defaults to `name`, which is correct when the archive holds a single file at its root. When the subdirectory varies by platform or version (e.g. `cq-0.11.0-aarch64-apple-darwin/cq`), pass `path:` a proc — it receives each asset filename, so the generated `path` stays correct across platforms and release bumps:
+```ruby
+update_dotslash_release(name: "ranger", repo: "kejadlen/ranger", dotslash: "ranger")
+```
+
+The `assets:` lambda receives the resolved tag and returns a hash of DotSlash platform to asset filename. Name the parameter `_tag` when the names are fixed, or interpolate it (as above). Leave out a platform upstream doesn't publish. On Linux, prefer a `musl` asset over `gnu` when both exist, since it's statically linked and runs regardless of the host's glibc.
+
+Pass `path:` alongside `assets:` when the executable sits inside an archive subdirectory; it defaults to `name`, which is correct when the archive holds a single file at its root. When the subdirectory varies by platform or version (e.g. `cq-0.11.0-aarch64-apple-darwin/cq`), pass `path:` a proc — it receives each asset filename, so the generated `path` stays correct across platforms and release bumps:
 
 ```ruby
 path: ->(asset) { "#{asset.delete_suffix(".tar.gz")}/cq" }

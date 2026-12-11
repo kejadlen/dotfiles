@@ -4,58 +4,76 @@
   "name": "cq",
   "platforms": {
     "macos-aarch64": {
-      "size": 13152354,
+      "size": 9403138,
       "hash": "blake3",
-      "digest": "c4e322971de29fc4dbfbb39003b107a7200e1c56afb3076fb4fab83d9b58b4c8",
-      "path": "cq-0.11.2-aarch64-apple-darwin/cq",
+      "digest": "090ef9030a02c1873c00f30831775e7968deb5030f5f53c3950b0d6ba03ccc5e",
+      "format": "zst",
+      "path": "cq",
       "providers": [
         {
-          "url": "https://github.com/technicalpickles/cq/releases/download/v0.11.2/cq-0.11.2-aarch64-apple-darwin.tar.gz"
+          "url": "https://github.com/technicalpickles/cq/releases/download/v0.11.2/cq-aarch64-apple-darwin.zst"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/technicalpickles/cq",
           "tag": "v0.11.2",
-          "name": "cq-0.11.2-aarch64-apple-darwin.tar.gz"
+          "name": "cq-aarch64-apple-darwin.zst"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
-    "linux-aarch64": {
-      "size": 15490581,
+    "macos-x86_64": {
+      "size": 10529628,
       "hash": "blake3",
-      "digest": "b5a10b1e3a3e29003d97ed43d5ae73fb825784a44fb3f5a35547074d3b137d42",
-      "path": "cq-0.11.2-aarch64-unknown-linux-gnu/cq",
+      "digest": "849911ce146980b8200eae1720ff6a7f83cc21f0d79cfcc31d7c646b4e9db4c2",
+      "format": "zst",
+      "path": "cq",
       "providers": [
         {
-          "url": "https://github.com/technicalpickles/cq/releases/download/v0.11.2/cq-0.11.2-aarch64-unknown-linux-gnu.tar.gz"
+          "url": "https://github.com/technicalpickles/cq/releases/download/v0.11.2/cq-x86_64-apple-darwin.zst"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/technicalpickles/cq",
           "tag": "v0.11.2",
-          "name": "cq-0.11.2-aarch64-unknown-linux-gnu.tar.gz"
+          "name": "cq-x86_64-apple-darwin.zst"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-x86_64": {
-      "size": 16554078,
+      "size": 12676044,
       "hash": "blake3",
-      "digest": "af293c3b35b28041c011f07472c6880ac891c01954c4bec8190c9e9bc1d5fe97",
-      "path": "cq-0.11.2-x86_64-unknown-linux-gnu/cq",
+      "digest": "c694c295f73b42f5e420ab0d1b1919e33cf3b35dd6b975c3d6e398b53e51a4c1",
+      "format": "zst",
+      "path": "cq",
       "providers": [
         {
-          "url": "https://github.com/technicalpickles/cq/releases/download/v0.11.2/cq-0.11.2-x86_64-unknown-linux-gnu.tar.gz"
+          "url": "https://github.com/technicalpickles/cq/releases/download/v0.11.2/cq-x86_64-unknown-linux-gnu.zst"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/technicalpickles/cq",
           "tag": "v0.11.2",
-          "name": "cq-0.11.2-x86_64-unknown-linux-gnu.tar.gz"
+          "name": "cq-x86_64-unknown-linux-gnu.zst"
         }
-      ],
-      "format": "tar.gz"
+      ]
+    },
+    "linux-aarch64": {
+      "size": 11508503,
+      "hash": "blake3",
+      "digest": "851b4dd7f9ba11debc59aec48bd749b82b844c8916b4daca0a8dbd23af8a18ee",
+      "format": "zst",
+      "path": "cq",
+      "providers": [
+        {
+          "url": "https://github.com/technicalpickles/cq/releases/download/v0.11.2/cq-aarch64-unknown-linux-gnu.zst"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/technicalpickles/cq",
+          "tag": "v0.11.2",
+          "name": "cq-aarch64-unknown-linux-gnu.zst"
+        }
+      ]
     }
   }
 }

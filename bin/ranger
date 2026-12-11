@@ -7,10 +7,11 @@
       "size": 3283819,
       "hash": "blake3",
       "digest": "ba761ef1e31032686954c0b08b0f1c766f90c15d08fcb69e087091cf61b4d918",
+      "format": "tar.gz",
       "path": "ranger",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06+1bbce99/ranger-aarch64-apple-darwin.tar.gz"
+          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06%2B1bbce99/ranger-aarch64-apple-darwin.tar.gz"
         },
         {
           "type": "github-release",
@@ -18,17 +19,17 @@
           "tag": "v2026-12-06+1bbce99",
           "name": "ranger-aarch64-apple-darwin.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-aarch64": {
       "size": 3674102,
       "hash": "blake3",
       "digest": "1b584f7696399a269792346d5498b91eb4966d2af6520965249cfdc0e9b7989f",
+      "format": "tar.gz",
       "path": "ranger",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06+1bbce99/ranger-aarch64-unknown-linux-musl.tar.gz"
+          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06%2B1bbce99/ranger-aarch64-unknown-linux-musl.tar.gz"
         },
         {
           "type": "github-release",
@@ -36,17 +37,17 @@
           "tag": "v2026-12-06+1bbce99",
           "name": "ranger-aarch64-unknown-linux-musl.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-x86_64": {
       "size": 3761059,
       "hash": "blake3",
       "digest": "c3d40eadf12394c867850bedfa662453cb0715c95626cb2d03d6c1168600e9ee",
+      "format": "tar.gz",
       "path": "ranger",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06+1bbce99/ranger-x86_64-unknown-linux-musl.tar.gz"
+          "url": "https://github.com/kejadlen/ranger/releases/download/v2026-12-06%2B1bbce99/ranger-x86_64-unknown-linux-musl.tar.gz"
         },
         {
           "type": "github-release",
@@ -54,8 +55,7 @@
           "tag": "v2026-12-06+1bbce99",
           "name": "ranger-x86_64-unknown-linux-musl.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     }
   }
 }

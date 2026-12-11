@@ -4,58 +4,58 @@
   "name": "frork",
   "platforms": {
     "macos-aarch64": {
-      "size": 1907018,
+      "size": 1934589,
       "hash": "blake3",
-      "digest": "34f48f4246dad1e345528d7154b7edea864d5d652cdbafa0be82ddce9bc09a77",
+      "digest": "34ba6092ce423a6fc3f4a95eec6a0d4f048e2434a18832371ae707983242d6b2",
+      "format": "tar.gz",
       "path": "frork",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/frork/releases/download/v2026-11-19+48d198f/frork-aarch64-apple-darwin.tar.gz"
+          "url": "https://github.com/kejadlen/frork/releases/download/v2026-11-25%2B396c2d5/frork-aarch64-apple-darwin.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/frork",
-          "tag": "v2026-11-19+48d198f",
+          "tag": "v2026-11-25+396c2d5",
           "name": "frork-aarch64-apple-darwin.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-aarch64": {
-      "size": 2123441,
+      "size": 2155312,
       "hash": "blake3",
-      "digest": "340e08ef4defab5c8fcda5d5bd2d1a17070e2684413de9c4f8697953b36a5e7b",
+      "digest": "855960dab8b95a239b16664435bb059b69d1e2f12d4f8a96eea2d492f129cb4e",
+      "format": "tar.gz",
       "path": "frork",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/frork/releases/download/v2026-11-19+48d198f/frork-aarch64-unknown-linux-gnu.tar.gz"
+          "url": "https://github.com/kejadlen/frork/releases/download/v2026-11-25%2B396c2d5/frork-aarch64-unknown-linux-gnu.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/frork",
-          "tag": "v2026-11-19+48d198f",
+          "tag": "v2026-11-25+396c2d5",
           "name": "frork-aarch64-unknown-linux-gnu.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-x86_64": {
-      "size": 2150858,
+      "size": 2186129,
       "hash": "blake3",
-      "digest": "51f71b3d40bb236e67dbd868dde391331c0937c992d0efdc8b93749479554f71",
+      "digest": "46567b8874c196e15ebbc405da867790a6614e54b8fa7b652d3873c858ee3a06",
+      "format": "tar.gz",
       "path": "frork",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/frork/releases/download/v2026-11-19+48d198f/frork-x86_64-unknown-linux-gnu.tar.gz"
+          "url": "https://github.com/kejadlen/frork/releases/download/v2026-11-25%2B396c2d5/frork-x86_64-unknown-linux-gnu.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/frork",
-          "tag": "v2026-11-19+48d198f",
+          "tag": "v2026-11-25+396c2d5",
           "name": "frork-x86_64-unknown-linux-gnu.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     }
   }
 }

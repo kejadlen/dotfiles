@@ -4,58 +4,58 @@
   "name": "jeans",
   "platforms": {
     "macos-aarch64": {
-      "size": 517397,
+      "size": 769745,
       "hash": "blake3",
-      "digest": "bbba38e377ca1ed885dd04e8e12d60db3162f94d6e7cc00dbe8b96d57f62f397",
+      "digest": "5ee2e519016c41cecfc562bade6cb52511b3039d3f887aa981bff7af850f6c53",
+      "format": "tar.gz",
       "path": "jeans",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/jeans/releases/download/v2026-12-04+185677b/jeans-aarch64-apple-darwin.tar.gz"
+          "url": "https://github.com/kejadlen/jeans/releases/download/v2026-12-07%2B1568242/jeans-aarch64-apple-darwin.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/jeans",
-          "tag": "v2026-12-04+185677b",
+          "tag": "v2026-12-07+1568242",
           "name": "jeans-aarch64-apple-darwin.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-aarch64": {
-      "size": 548264,
+      "size": 819140,
       "hash": "blake3",
-      "digest": "d11e1a0562e3efc0cea8373be4e84f93d40f5e595ef7a08a54791f156ff6c9b6",
+      "digest": "6a252c6cb01e4e8b2100ff86aa9785f55f6315ebf5ae528f6e13242f6f6a780a",
+      "format": "tar.gz",
       "path": "jeans",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/jeans/releases/download/v2026-12-04+185677b/jeans-aarch64-unknown-linux-gnu.tar.gz"
+          "url": "https://github.com/kejadlen/jeans/releases/download/v2026-12-07%2B1568242/jeans-aarch64-unknown-linux-gnu.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/jeans",
-          "tag": "v2026-12-04+185677b",
+          "tag": "v2026-12-07+1568242",
           "name": "jeans-aarch64-unknown-linux-gnu.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     },
     "linux-x86_64": {
-      "size": 569457,
+      "size": 845647,
       "hash": "blake3",
-      "digest": "03c55678d8a8bd5ece72c059337bf7e997de3c9c1f0ebf6f953c5f75475d43fa",
+      "digest": "07b72a2c97a27fc15b5954c8dda355c0cd3b0936b4a17538a7133dde5991f8c3",
+      "format": "tar.gz",
       "path": "jeans",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/jeans/releases/download/v2026-12-04+185677b/jeans-x86_64-unknown-linux-gnu.tar.gz"
+          "url": "https://github.com/kejadlen/jeans/releases/download/v2026-12-07%2B1568242/jeans-x86_64-unknown-linux-gnu.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/jeans",
-          "tag": "v2026-12-04+185677b",
+          "tag": "v2026-12-07+1568242",
           "name": "jeans-x86_64-unknown-linux-gnu.tar.gz"
         }
-      ],
-      "format": "tar.gz"
+      ]
     }
   }
 }
