@@ -124,6 +124,18 @@
                                         " "))]
         (chomp (execute (.. trurl-cmd " --url \"" url "\""))))))
 
+(fn old-reddit [url]
+  ;; old.reddit.com doesn't serve /media or resolve /s/ share links.
+  (let [path (string.match url "^https?://www%.reddit%.com(/?[^?#]*)")]
+    (if (or (= nil path)
+            (string.match path "^/media")
+            (string.match path "^/r/[^/]+/s/")
+            (string.match path "^/u/[^/]+/s/")
+            (string.match path "^/user/[^/]+/s/"))
+        url
+        (pick-values 1 (string.gsub url "://www%.reddit%.com"
+                                    "://old.reddit.com" 1)))))
+
 (let [handlers {:firefox-dev :org.mozilla.firefoxdeveloperedition
                 :firefox :org.mozilla.firefox
                 :glide :app.glide-browser.glide
@@ -141,8 +153,9 @@
                             "/?"))
       url-patterns [["^https://(.*%.?)zoom.us/j/%d+" handlers.zoom]
                     [safari-patterns handlers.safari]]
-      url-redir-decoders [[:trurl-sanitize #(sanitize-url $4) nil true]
-                          [:reddit "://www%.reddit%.com" "://old.reddit.com"]]]
+      ;; Function decoders get the original URL, not earlier decoders'
+      ;; output, so every rewrite has to happen in this one function.
+      url-redir-decoders [[:rewrite #(sanitize-url (old-reddit $4)) nil true]]]
   (Install:andUse :URLDispatcher {:config {:url_patterns url-patterns
                                            :url_redir_decoders url-redir-decoders
                                            :default_handler little-ff.open
