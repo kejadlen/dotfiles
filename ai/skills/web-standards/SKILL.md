@@ -61,6 +61,14 @@ behavior on top of working HTML, not in place of it. Keep state worth
 sharing — filters, tabs, search terms — in the URL so it survives a
 reload and a copied link.
 
+The GOV.UK service manual's [progressive enhancement guide][GOV.UK PE]
+makes the case: CSS and JavaScript fail to load for reasons outside your
+control, from ad blockers to CDN outages, and one unsupported API halts
+the rest of a script. Its advice on frameworks, single-page apps, and
+testing is worth weighing case by case.
+
+[GOV.UK PE]: https://www.gov.uk/service-manual/technology/using-progressive-enhancement
+
 ## Accessibility
 
 Target [WCAG 2.2] level AA. It's the current W3C Recommendation, and
