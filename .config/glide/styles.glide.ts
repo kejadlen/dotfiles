@@ -45,3 +45,19 @@ for (const [matches, code] of Object.entries(siteStyles)) {
     runAt: "document_start",
   });
 }
+
+// Rufus pads the body by its docked panel's width, and an author-origin
+// !important loses to it, so this needs user origin.
+glide.autocmds.create("UrlEnter", /^https?:\/\/([^/]+\.)?amazon\.com\//, ({ tab_id }) => {
+  browser.scripting
+    .insertCSS({
+      target: { tabId: tab_id },
+      css: css`
+        body {
+          padding-left: 0 !important;
+        }
+      `,
+      origin: "USER",
+    })
+    .catch((error) => console.error("amazon: insertCSS failed", error));
+});
