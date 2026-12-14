@@ -16,7 +16,6 @@ brew "syncthing", restart_service: :changed
 brew "terraform"
 brew "trurl"
 brew "ykman"
-brew "yq"
 brew "z3"
 
 ## editor things

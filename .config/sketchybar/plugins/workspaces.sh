@@ -2,9 +2,9 @@
 
 # The workspace items: one per OmniWM workspace, its name followed by an icon
 # per app on it. The focused one is filled, ones visible on another monitor are
-# outlined, and empty ones are dimmed. Workspaces are grouped by monitor in the
-# column order of OmniWM's routing grid, with a separator between monitors. Two
-# roles, picked by the first argument:
+# outlined, and empty ones are dimmed. Workspaces are grouped by monitor in
+# OmniWM's order, with a separator between monitors. Two roles, picked by the
+# first argument:
 #
 #   (none)       redraw every workspace item, adding and removing items to match
 #   focus NAME   switch to the workspace OmniWM calls NAME
@@ -13,8 +13,8 @@
 # every change. Each redraw re-reads the whole bar rather than the event, so the
 # items converge on OmniWM's state even when an event goes missing.
 #
-# sketchybar runs under launchd with a minimal PATH, and this needs omniwmctl,
-# jq, and yq.
+# sketchybar runs under launchd with a minimal PATH, and this needs omniwmctl
+# and jq.
 
 set -uo pipefail
 if [[ "${TRACE-0}" == "1" ]]; then
@@ -30,7 +30,6 @@ readonly SELF="$self"
 
 readonly PREFIX=workspace.
 readonly SEP_PREFIX=workspace-separator.
-readonly OMNIWM_SETTINGS="$HOME/.config/omniwm/settings.toml"
 
 # OmniWM app names to sketchybar-app-font ligatures, which the font draws as
 # icons; anything unlisted gets the generic one. Glide borrows Firefox's glyph,
@@ -67,28 +66,17 @@ readonly ICONS='{
   "zoom.us": ":zoom:"
 }'
 
-# Prints a JSON object from monitor name to its position in OmniWM's routing
-# grid, or {} when OmniWM routes by the macOS arrangement and has no grid.
-grid_positions() {
-    yq -p toml -o json '[.routing.arrangements[].monitors[]]' "$OMNIWM_SETTINGS" 2>/dev/null |
-        jq -c 'map({(.monitorName): (.gridRow * 1000 + .gridColumn)}) | add // {}' 2>/dev/null ||
-        echo '{}'
-}
-
 draw() {
-    local active grid rows existing
+    local active rows existing
     # Leave the items as they are when OmniWM isn't answering; blanking the bar
     # would read as having no workspaces.
     active=$(omniwmctl query active-workspace --format json |
         jq -re '.result.payload.workspace.rawName') || return 0
-    grid=$(grid_positions)
     # isFocused marks each monitor's active workspace, so it only means "has
     # focus" for the one active-workspace names; the rest are merely visible.
-    # A monitor missing from the grid keeps OmniWM's order, after the rest.
     rows=$(omniwmctl query workspace-bar --format json |
-        jq -re --argjson icons "$ICONS" --arg active "$active" --argjson grid "$grid" '
-            .result.payload.monitors | to_entries
-            | sort_by($grid[.value.name] // (1000000 + .key))[] | .value
+        jq -re --argjson icons "$ICONS" --arg active "$active" '
+            .result.payload.monitors[]
             | .id as $monitor
             | .workspaces | sort_by(.number)[]
             | [$monitor, .rawName, .displayName,
