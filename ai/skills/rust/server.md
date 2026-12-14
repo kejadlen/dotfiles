@@ -126,7 +126,7 @@ Notes:
 ## Error responses
 
 Domain errors derive `thiserror::Error` and `miette::Diagnostic` (per
-`scaffolding.md`). Add an `IntoResponse` impl in the binary so
+`errors.md`). Add an `IntoResponse` impl in the binary so
 handlers can return `Result<T, AppError>` directly.
 
 ```rust

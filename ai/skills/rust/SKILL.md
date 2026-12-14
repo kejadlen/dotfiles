@@ -16,6 +16,7 @@ principles that apply everywhere.
 | Task | Read |
 |------|------|
 | Writing or reviewing Rust code | `style.md` |
+| Defining, wrapping, or reviewing errors | `errors.md` |
 | Scaffolding a new project | `scaffolding.md` + `binary.md` (CLI) or `server.md` (server) |
 | Setting up a Dockerfile for a server | `dockerfile.md` |
 | Debugging coverage gaps | `coverage.md` |
@@ -48,6 +49,11 @@ The diagnostic codes and help text live on the variant itself, so
 errors carry their own labels and source spans through tests, other
 binaries, and HTTP handlers. Binaries return `miette::Result<()>` from
 `main` and call `miette::set_panic_hook()` early.
+
+Name variants after the failed operation, never interpolate the
+source into the message, and drop any `map_err` that neither picks a
+variant nor adds context. `errors.md` has the rules and the smell
+table.
 
 ### Logging
 

@@ -25,8 +25,7 @@ project/
 │   └── coverage            # Coverage gate script (→ coverage.md).
 ├── src/
 │   ├── lib.rs              # Library root — re-exports modules.
-│   ├── error.rs            # thiserror + miette::Diagnostic enum.
-│   ├── (domain modules)
+│   ├── (domain modules)    # Each defines its own errors (→ errors.md).
 │   └── bin/<name>/
 │       ├── main.rs          # Entrypoint — see binary.md or server.md.
 │       └── ...
@@ -75,6 +74,7 @@ expect_used = "warn"
 panic = "warn"
 indexing_slicing = "warn"
 arithmetic_side_effects = "warn"
+map_err_ignore = "warn"
 ```
 
 Project-type-specific deps (`clap` for CLIs, `axum` for servers) go in
@@ -91,10 +91,11 @@ Notes on this template:
   over `foo.rs` for directory modules (P-MOD in `style.md`). The rest
   are panic-discipline lints: `unwrap`, `expect`, raw `panic!`, slice
   indexing, and unchecked arithmetic are denial-of-service bugs waiting
-  for untrusted input. All are lint levels, so they live here rather
-  than in `.clippy.toml`. See
-  `style.md` "Panic discipline" for rationale and how to opt out at a
-  single call site when an invariant is genuinely local.
+  for untrusted input. `map_err_ignore` catches `map_err(|_| ...)`,
+  which throws away the cause (`errors.md`). All are lint levels, so
+  they live here rather than in `.clippy.toml`. See `style.md` "Panic
+  discipline" for rationale and how to opt out at a single call site
+  when an invariant is genuinely local.
 - A project that's already a multi-crate workspace hoists the block to
   `[workspace.lints.clippy]` in the root manifest. Each member must opt
   in with `[lints] workspace = true`; a member without it gets no lints
@@ -122,28 +123,10 @@ file that needs it, since every integration test is its own crate:
 )]
 ```
 
-## Error pattern
+## Errors
 
-Template (rationale in `SKILL.md`):
-
-```rust
-// src/error.rs
-use miette::Diagnostic;
-
-#[derive(Debug, thiserror::Error, Diagnostic)]
-pub enum MyError {
-    #[error("not found: {0}")]
-    #[diagnostic(
-        code(myapp::not_found),
-        help("check the input identifier and try again"),
-    )]
-    NotFound(String),
-
-    #[error("io error: {0}")]
-    #[diagnostic(code(myapp::io))]
-    Io(#[from] std::io::Error),
-}
-```
+There's no crate-wide `error.rs`. Each module defines the error types
+for its own operations, as described in `errors.md`.
 
 ## justfile
 
