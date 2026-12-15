@@ -31,6 +31,9 @@ are meaningless to humans.
 - When working with GitHub, read .github templates for PRs and issues
 - Attribute AI-written content: commits and PRs use the `Assisted-by`
   trailer (`describing-changes` owns the format); elsewhere, a footer
+- Before asking me to approve anything that posts under my name — a
+  Slack message, a comment, an email — quote the destination and the
+  full text, exactly as it will be sent, in the reply above the question
 - Preserve user input exactly unless asked to modify it
 - "Update based on my comments" means find inline comments I've left
   (in files, on a PR, in a doc, etc.), apply the feedback, and remove
