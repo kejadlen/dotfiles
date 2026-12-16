@@ -20,6 +20,12 @@
                 (: :bundleID))
       browser.bundle-id win)))
 
+(λ browser-window-ids []
+  "Returns a set of the ids of the browser's open windows"
+  (let [app (hs.application.get browser.bundle-id)]
+    (collect [_ win (ipairs (if app (app:allWindows) []))]
+      (win:id) true)))
+
 (λ focused-workspace [cb]
   "Calls `cb` with the name of the focused omniwm workspace, or nil"
   (omniwm.query [:active-workspace] #(cb (?. $1 :workspace :rawName))))
@@ -91,13 +97,16 @@
 ;; Give up eventually so a failed launch doesn't leave a timer polling forever.
 (local window-timeout 10)
 
-(λ wait-for-little-ff [cb]
-  "Calls `cb` with the browser window once it is focused"
-  (let [on-focus #(let [win (focused-browser-window)]
+(λ wait-for-little-ff [existing cb]
+  "Calls `cb` with the first focused browser window not in `existing`"
+  (let [new-window #(let [win (focused-browser-window)]
+                      (when (and win (not (. existing (win:id))))
+                        win))
+        on-focus #(let [win (new-window)]
                     (if win
                         (cb win)
                         (log.w "Lost the window before placing it")))
-        timer (hs.timer.waitUntil focused-browser-window on-focus 0.05)]
+        timer (hs.timer.waitUntil new-window on-focus 0.05)]
     (hs.timer.doAfter window-timeout
                       #(when (timer:running)
                          (log.w "Gave up waiting for a" browser.name
@@ -108,9 +117,13 @@
   ;; Read the workspace before launching: activating the browser can move the
   ;; window manager's focus to wherever the browser already has windows.
   (focused-workspace (fn [?workspace]
-                       (log.d :Launching browser.name :with url)
-                       (: (hs.task.new browser.bin nil [:--new-window url])
-                          :start)
-                       (wait-for-little-ff #(place-little-ff $1 ?workspace)))))
+                       ;; Snapshot before launching, or an already-focused
+                       ;; browser window passes for the new one.
+                       (let [existing (browser-window-ids)]
+                         (log.d :Launching browser.name :with url)
+                         (: (hs.task.new browser.bin nil [:--new-window url])
+                            :start)
+                         (wait-for-little-ff existing
+                                             #(place-little-ff $1 ?workspace))))))
 
 {: open : focused-browser-window}
