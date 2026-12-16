@@ -4,55 +4,55 @@
   "name": "fzf",
   "platforms": {
     "macos-aarch64": {
-      "size": 2157108,
+      "size": 2234564,
       "hash": "blake3",
-      "digest": "b1098d3e154275bcef5d1c7386f6504ec30caf8472c472dd44613fedb05ff691",
+      "digest": "694c0271fa675c2ffba6317bed3d327e1364553446b29d5f2d9f0e8bf2250db2",
       "path": "fzf",
       "providers": [
         {
-          "url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_arm64.tar.gz"
+          "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/junegunn/fzf",
-          "tag": "v0.75.0",
-          "name": "fzf-0.75.0-darwin_arm64.tar.gz"
+          "tag": "v0.76.0",
+          "name": "fzf-0.76.0-darwin_arm64.tar.gz"
         }
       ],
       "format": "tar.gz"
     },
     "linux-aarch64": {
-      "size": 2080077,
+      "size": 2162638,
       "hash": "blake3",
-      "digest": "62e79e30678853f696fa437bfb4944198d8e38f10d30778cf36acbe5338fdf40",
+      "digest": "2cdd554db9cd2bd97c5256b72691bee11cb77dbb5ae662c866187961e05517d3",
       "path": "fzf",
       "providers": [
         {
-          "url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz"
+          "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/junegunn/fzf",
-          "tag": "v0.75.0",
-          "name": "fzf-0.75.0-linux_arm64.tar.gz"
+          "tag": "v0.76.0",
+          "name": "fzf-0.76.0-linux_arm64.tar.gz"
         }
       ],
       "format": "tar.gz"
     },
     "linux-x86_64": {
-      "size": 2294235,
+      "size": 2375954,
       "hash": "blake3",
-      "digest": "ce7be001516f72fcc62ffa4f7982ccd5a0fb35039daf8cf0acb7fc6fbfa57586",
+      "digest": "30be3b9d75065a1d5df41f607611ecaea7b0f53c99a66971dccb4034e2b82f34",
       "path": "fzf",
       "providers": [
         {
-          "url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
+          "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/junegunn/fzf",
-          "tag": "v0.75.0",
-          "name": "fzf-0.75.0-linux_amd64.tar.gz"
+          "tag": "v0.76.0",
+          "name": "fzf-0.76.0-linux_amd64.tar.gz"
         }
       ],
       "format": "tar.gz"
