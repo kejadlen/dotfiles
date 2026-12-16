@@ -13,7 +13,8 @@ description: Use when editing, testing, or debugging the Neovim config in .confi
 | Path | Role |
 |---|---|
 | `init.lua` | Hand-written bootstrap: installs [Hotpot][hotpot] with `vim.pack.add`, then `require`s it and the `init` module |
-| `fnl/init.fnl` | The main config, including the `vim.pack.add` list for every other plugin |
+| `fnl/init.fnl` | The main config, which passes `fnl/plugins.fnl` to `vim.pack.add` |
+| `fnl/plugins.fnl` | The `vim.pack` spec list for every plugin but Hotpot |
 | `fnl/*.fnl` | Modules such as `lsp`, `treesitter`, and `fzf`; `fnl/alphabaster/` is the colorscheme |
 | `ftplugin/fennel.fnl` | Fennel in a runtime directory, compiled like any module |
 | `nvim-pack-lock.json` | The vim.pack lockfile, committed |

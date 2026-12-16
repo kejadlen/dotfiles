@@ -6,11 +6,13 @@ Use `:help vim.pack` for authoritative API reference and current behavior.
 
 `vim.pack` is Neovim's built-in plugin manager (experimental but stable for daily use). It manages plugins as Git repos in `$XDG_DATA_HOME/nvim/site/pack/core/opt/` with a lockfile at `$XDG_CONFIG_HOME/nvim/nvim-pack-lock.json`.
 
-In this config, Hotpot is added in `init.lua` and every other plugin in the `vim.pack.add` list in `fnl/init.fnl`. Sync Hotpot after editing that list (see SKILL.md), or the change won't take effect.
+In this config, Hotpot is added in `init.lua` and every other plugin in the spec list in `fnl/plugins.fnl`, which `fnl/init.fnl` passes to `vim.pack.add`. Sync Hotpot after editing that list (see SKILL.md), or the change won't take effect.
+
+From the repo root, `rake nvim:update`, `rake nvim:restore` (to the lockfile), and `rake nvim:clean` (delete inactive plugins) run headless after a Hotpot sync, with no confirmation buffer. They load the live config at `~/.config/nvim`, not a workspace's copy.
 
 ## Core Workflow
 
-1. Add specs to `vim.pack.add()` in `fnl/init.fnl`
+1. Add specs to `fnl/plugins.fnl`
 2. `:restart` — new plugins install automatically on first `add()` call
 3. `:packupdate` — fetch updates, review in confirmation buffer
 4. `:write` to confirm updates, `:quit` to discard

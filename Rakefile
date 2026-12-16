@@ -347,6 +347,71 @@ task :upgrade_neovim do
   sh "brew upgrade neovim --fetch-HEAD"
 end
 
+namespace :nvim do
+  # Runs Ex commands in a headless Neovim with the full config loaded, so
+  # vim.pack knows which plugins are active. Neovim exits 0 even after an
+  # error, so check v:errmsg after startup and after every command.
+  def nvim_headless(*cmds)
+    check = 'if v:errmsg != "" | cquit | endif'
+    args = [check, *cmds.flat_map { [_1, check] }, "qa!"].flat_map { ["-c", _1] }
+    sh "nvim", "--headless", *args
+  end
+
+  # A forced update reports per-plugin failures only in nvim-pack.log, so
+  # print and check what this run appended.
+  def nvim_pack_update(*args)
+    log_dir = IO.popen(%w[nvim --headless --clean -c] + ['lua io.write(vim.fn.stdpath("log"))', "-c", "qa!"], &:read)
+    raise "couldn't find Neovim's log directory" unless $?.success? && !log_dir.empty?
+    log = File.join(log_dir, "nvim-pack.log")
+    offset = File.exist?(log) ? File.size(log) : 0
+
+    nvim_headless(["packupdate!", *args].join(" "))
+
+    report = File.exist?(log) ? File.read(log, nil, offset) : ""
+    puts report
+    raise "some plugins failed to update; see #{log}" if report.match?(/^# Error/)
+  end
+
+  # Runs in its own session: an updated nvim-treesitter has to be loaded fresh
+  # to install the parser revisions it pins.
+  def nvim_treesitter_update
+    nvim_headless('lua require("nvim-treesitter").update():wait(300000)')
+  end
+
+  desc "Compile Fennel edits made outside Neovim, such as to plugins.fnl"
+  task :sync do
+    out = IO.popen(["nvim", "--headless", "-c", "Hotpot sync context=#{File.expand_path("~/.config/nvim")}", "-c", "qa!"],
+                   err: [:child, :out], &:read)
+    puts out
+    # Hotpot exits 0 even when compilation fails.
+    raise "Hotpot sync failed" if out.include?("compilation errors")
+  end
+
+  desc "Update Neovim plugins and nvim-pack-lock.json"
+  task update: :sync do
+    nvim_pack_update
+    nvim_treesitter_update
+  end
+
+  desc "Check out the plugin revisions in nvim-pack-lock.json"
+  task restore: :sync do
+    nvim_pack_update("++lockfile")
+    nvim_treesitter_update
+  end
+
+  desc "Delete plugins the config no longer adds"
+  task clean: :sync do
+    # :packdel ++all errors when there's nothing to remove.
+    nvim_headless(<<~LUA.tr("\n", " "))
+      lua local names = vim.iter(vim.pack.get(nil, { info = false }))
+        :filter(function(p) return not p.active end)
+        :map(function(p) return p.spec.name end)
+        :totable()
+      if #names == 0 then print("Nothing to remove") else vim.pack.del(names) end
+    LUA
+  end
+end
+
 namespace :pave do
   PATHS = %w[
     Downloads/
