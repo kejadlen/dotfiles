@@ -42,6 +42,10 @@ Pass `--default-filter` rather than `--filter` when creating. If `RANGER_DEFAULT
 - **No secrets in repo**: API keys are managed via 1Password / `op` CLI, not committed. `.envrc` is a local-only file (not tracked) and should never be committed.
 - **Submodules**: Use shallow clones with `--depth 1` when adding submodules.
 
+## Decisions
+
+When a discussion settles on one path among other valid options, record it as an ADR in `docs/adr/` (see its README for the format). Status quo and constraints nobody weighed against an alternative don't need one.
+
 ## Skills
 
 Skills live in `ai/skills/<name>/SKILL.md`. See the `skill-notes` skill for authoring conventions.

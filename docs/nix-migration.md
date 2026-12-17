@@ -76,6 +76,10 @@ aren't worth splitting out.
 
 ## Packages from nix
 
+[ADR 0001](adr/0001-keep-dotslash-for-single-binary-tools.md) keeps the
+single-binary tools on DotSlash, so this section's move from DotSlash
+to nixpkgs won't happen.
+
 Most DotSlash tools are in nixpkgs: age, bat, difftastic, direnv,
 efm-langserver, fd, fzf, gh, git-lfs, hyperfine, jujutsu, jq, just,
 ripgrep, shellcheck, sops, tea, tree-sitter, yamlfmt, yt-dlp, zizmor,
@@ -221,8 +225,8 @@ but `.hammerspoon/init.lua` would then need a nix store path on
 1. Split frork's manifests so the links load without the macOS parts,
    and publish a Linux build of frork.
 2. Add `flake.nix` with a package profile holding the portable formulae,
-   the DotSlash tools in nixpkgs, bash, and nix-direnv. Hook frork into
-   the switch, and remove the hand-installed `nix profile` entries.
+   bash, and nix-direnv. Hook frork into the switch, and remove the
+   hand-installed `nix profile` entries.
 3. Bring up one Linux host with the same flake.
 4. Extend the Rakefile to write Linux DotSlash entries, for machines
    without nix and for the tools nixpkgs doesn't have.
@@ -250,8 +254,6 @@ don't, since frork's links point straight at the repo.
   system configuration; frork's links stay the same.
 - Which architectures? A Pi needs `aarch64-linux`.
 - Which option builds the package profile?
-- Should frork, ramekin, and ranger get flakes, or stay on DotSlash with
-  Linux entries?
 
 ---
 
