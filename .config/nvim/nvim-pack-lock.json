@@ -10,44 +10,44 @@
       "version": "'v2.0.0'"
     },
     "fzf": {
-      "rev": "6765f464a60e39afc20775f54f7ba40896bf1b81",
+      "rev": "96b2a98076a60bfd837fff21ffa57ca4c671c3ef",
       "src": "https://github.com/junegunn/fzf.git",
-      "version": "'v0.74.0'"
+      "version": "'v0.76.0'"
     },
     "fzf.vim": {
-      "rev": "879db51",
+      "rev": "fe5f1fd45418c1a4d905f44a59357008058cc789",
       "src": "https://github.com/junegunn/fzf.vim.git"
     },
     "hotpot.nvim": {
-      "rev": "b24f6a1d5b97018aeb8cca7d227b60308d6e1887",
+      "rev": "3791f8b55a410182dbde2ce23f58ec93b2609223",
       "src": "https://github.com/rktjmp/hotpot.nvim.git"
     },
     "indent-blankline.nvim": {
-      "rev": "f1e186e44d3b7f9ae918008e2c28ce37c6023d2d",
+      "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
       "src": "https://github.com/lukas-reineke/indent-blankline.nvim.git",
-      "version": "'v3.10.1'"
+      "version": "'v3.11.1'"
     },
     "lightline.vim": {
-      "rev": "e358557",
+      "rev": "255f61db1a4cc36ee11eb479261d6bc471ed0819",
       "src": "https://github.com/itchyny/lightline.vim.git"
     },
     "nvim-lspconfig": {
-      "rev": "b89138d9af0a96e6048e202a15765fc6b6416bd4",
+      "rev": "f196f193519c804a86a0bf84d31663c3e80f6625",
       "src": "https://github.com/neovim/nvim-lspconfig.git",
-      "version": "'v2.13.0'"
+      "version": "'v2.14.0'"
     },
     "nvim-treesitter": {
-      "rev": "4916d6592ede8c07973490d9322f187e07dfefac",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git",
       "version": "'main'"
     },
     "nvim-treesitter-context": {
-      "rev": "b0c45cefe2c8f7b55fc46f34e563bc428ef99636",
+      "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context.git",
-      "version": "'main'"
+      "version": "'master'"
     },
     "nvim-treesitter-textobjects": {
-      "rev": "851e865342e5a4cb1ae23d31caf6e991e1c99f1e",
+      "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects.git",
       "version": "'main'"
     },
@@ -69,11 +69,11 @@
       "version": "'2.10.0'"
     },
     "vim-fennel": {
-      "rev": "cb93482",
+      "rev": "6f21326ff6706c24625723b073c110090ee3c5db",
       "src": "https://github.com/atweiden/vim-fennel.git"
     },
     "vim-obsession": {
-      "rev": "ed9dfc7c2cc917ace8b24f4f9f80a91e05614b63",
+      "rev": "dad3b5a1f9b661e27cb77fc69308287349d3cf30",
       "src": "https://github.com/tpope/vim-obsession.git"
     },
     "vim-repeat": {

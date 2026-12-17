@@ -5,16 +5,16 @@
  "https://github.com/hashivim/vim-terraform.git"
  "https://github.com/itchyny/lightline.vim.git"
  {:src "https://github.com/j-hui/fidget.nvim.git" :version :v2.0.0}
- {:src "https://github.com/junegunn/fzf.git" :version :v0.74.0}
+ {:src "https://github.com/junegunn/fzf.git" :version :v0.76.0}
  {:src "https://github.com/junegunn/vim-easy-align.git" :version :2.10.0}
  "https://github.com/junegunn/fzf.vim.git"
  {:src "https://github.com/lukas-reineke/indent-blankline.nvim.git"
-  :version :v3.10.1}
- {:src "https://github.com/neovim/nvim-lspconfig.git" :version :v2.13.0}
+  :version :v3.11.1}
+ {:src "https://github.com/neovim/nvim-lspconfig.git" :version :v2.14.0}
  {:src "https://github.com/nvim-treesitter/nvim-treesitter.git"
   :version :main}
  {:src "https://github.com/nvim-treesitter/nvim-treesitter-context.git"
-  :version :main}
+  :version :master}
  {:src "https://github.com/nvim-treesitter/nvim-treesitter-textobjects.git"
   :version :main}
  ;; here for completeness, but actually added in init.lua for bootstrapping purposes
