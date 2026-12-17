@@ -1,6 +1,6 @@
 ;; Links are a map of ~/<dest> to ~/.dotfiles/<src>, so another entry point
 ;; (like a work machine's overlay repo) can reshape them before applying.
-(local {: ok :utils {: dirname}} (require :frork))
+(local {: ok : no :utils {: dirname}} (require :frork))
 (require :types)
 
 (local links (doto (collect [_ path (ipairs [:.config
@@ -38,6 +38,6 @@
           (ok :directory dir))
         (ok :symlink path (.. :$HOME/.dotfiles/ (. links dest)))))
     (each [_ dest (ipairs retired)]
-      (ok :absent (.. :$HOME/ dest)))))
+      (no :symlink (.. :$HOME/ dest) (.. :$HOME/.dotfiles/ dest)))))
 
 {: links : apply}

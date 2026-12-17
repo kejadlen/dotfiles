@@ -1,4 +1,4 @@
-(local {: ok : register :utils {: assert-bin : dirname : expand-path : sh!}}
+(local {: ok : provide :utils {: assert-bin : dirname : expand-path : sh!}}
        (require :frork))
 
 (ok :brew)
@@ -28,7 +28,7 @@
 ;; this is slow - maybe replace with a hand-rolled assertion type?
 (ok :brew-bundle "~/.dotfiles/Brewfile")
 
-(register :dock {:status (fn []
+(provide :dock {:status (fn []
                            ;; TODO install instead of asserting
                            (assert-bin :dockutil)
                            (let [out (sh! :dockutil :--list)
@@ -37,10 +37,12 @@
                                          (if (not (line:match "%srecentApps%s"))
                                              (line:match "%S+")))]
                              (case items
-                               [:Downloads] :ok
-                               _ :conflict-upgrade)))
-                 :install #(error "dock install not supported")
-                 :upgrade (fn []
+                               [:Downloads] :present
+                               _ (values :drifted
+                                         {:expected :Downloads
+                                          :actual (table.concat items " ")}))))
+                 :create #(error "dock install not supported")
+                 :update (fn []
                             (sh! :dockutil :--remove :all)
                             (sh! :dockutil :--add (expand-path "~/Downloads")
                                  :--view :auto :--display :stack :--sort
