@@ -1,7 +1,7 @@
 (local {: with-ax-hotfix} (require :utils))
 (local omniwm (require :omniwm))
 
-(local log (hs.logger.new :little-ff :info))
+(local log (hs.logger.new :little-browser :info))
 
 (local browser (let [_ff {:bin "/Applications/Firefox Developer Edition.app/Contents/MacOS/firefox"
                           :bundle-id :org.mozilla.firefoxdeveloperedition
@@ -44,7 +44,7 @@
                                  &until found]
                       (when (= w.windowId (win:id)) w))))))
 
-(λ resize-little-ff [win]
+(λ resize-little-browser [win]
   (let [hide-sidebar #(hs.eventtap.keyStroke [:ctrl] :z)]
     (with-ax-hotfix win
       #(win:moveToUnit "[20,10,80,90]"))
@@ -68,7 +68,7 @@
   (omniwm.run [:window :move-to-workspace ow-win.id workspace]
               #(omniwm.run [:window :navigate ow-win.id] cb)))
 
-(λ place-little-ff [win ?workspace]
+(λ place-little-browser [win ?workspace]
   "Moves `win` to `?workspace`, floats it, then sizes it.
 
   Launching the browser activates the app, which can pull the window manager
@@ -78,8 +78,8 @@
         ;; moveToUnit sizes against the window's current screen, so give the
         ;; window a beat when the move crossed monitors.
         resize #(if (= (: (win:screen) :id) (before:id))
-                    (resize-little-ff win)
-                    (hs.timer.doAfter 0.1 #(resize-little-ff win)))]
+                    (resize-little-browser win)
+                    (hs.timer.doAfter 0.1 #(resize-little-browser win)))]
     (omniwm-window win
                    (fn [ow-win]
                      (if (not ow-win)
@@ -97,7 +97,7 @@
 ;; Give up eventually so a failed launch doesn't leave a timer polling forever.
 (local window-timeout 10)
 
-(λ wait-for-little-ff [existing cb]
+(λ wait-for-little-browser [existing cb]
   "Calls `cb` with the first focused browser window not in `existing`"
   (let [new-window #(let [win (focused-browser-window)]
                       (when (and win (not (. existing (win:id))))
@@ -123,7 +123,7 @@
                          (log.d :Launching browser.name :with url)
                          (: (hs.task.new browser.bin nil [:--new-window url])
                             :start)
-                         (wait-for-little-ff existing
-                                             #(place-little-ff $1 ?workspace))))))
+                         (wait-for-little-browser existing
+                                                  #(place-little-browser $1 ?workspace))))))
 
 {: open : focused-browser-window}

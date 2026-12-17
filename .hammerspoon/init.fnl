@@ -22,10 +22,10 @@
 
 (local {: mash : smash : modal-bind} (require :hotkey))
 (local {: chomp : debounce : paste : replace-selection : run} (require :utils))
-(local little-ff (require :little-ff))
+(local little-browser (require :little-browser))
 
 ;; debugging
-; (hotkey.bind mash :d #(little-ff.open "https://google.com"))
+; (hotkey.bind mash :d #(little-browser.open "https://google.com"))
 
 ;; ⌘⌥V - defeat paste blocking
 (hotkey.bind [:cmd :alt] :v #(eventtap.keyStrokes (pasteboard.getContents)))
@@ -158,7 +158,7 @@
       url-redir-decoders [[:rewrite #(sanitize-url (old-reddit $4)) nil true]]]
   (Install:andUse :URLDispatcher {:config {:url_patterns url-patterns
                                            :url_redir_decoders url-redir-decoders
-                                           :default_handler little-ff.open
+                                           :default_handler little-browser.open
                                            :set_system_handler true}
                                   :start true}))
 
