@@ -296,6 +296,10 @@ namespace :dotslash do
 end
 
 namespace :nix do
+  def nix_profile_entries
+    JSON.parse(`nix profile list --json`).fetch("elements").keys
+  end
+
   desc "Add the nix profile from flake.nix"
   task :install do
     sh "nix", "profile", "add", "#{__dir__}#profile"
@@ -305,6 +309,13 @@ namespace :nix do
   desc "Rebuild the nix profile from flake.nix"
   task :upgrade do
     sh "nix profile upgrade profile"
+    sh "nix profile upgrade personal" if nix_profile_entries.include?("personal")
+    Rake::Task["nix:apps"].invoke
+  end
+
+  desc "Add the personal-Mac apps from flake.nix"
+  task :personal do
+    sh "nix", "profile", "add", "#{__dir__}#personal"
     Rake::Task["nix:apps"].invoke
   end
 

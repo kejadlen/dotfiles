@@ -58,9 +58,15 @@
                 signal-desktop
                 slack
                 telegram-desktop
-                whatsapp-for-mac
                 zoom-us
               ];
+          };
+        }
+        # Personal Macs install this on top of the shared profile.
+        // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+          personal = pkgs.buildEnv {
+            name = "personal";
+            paths = with pkgs; [ whatsapp-for-mac ];
           };
         }
       );

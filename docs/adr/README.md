@@ -19,3 +19,4 @@ Each record has these sections:
 ## Records
 
 - [0001: Keep DotSlash for single-binary tools](0001-keep-dotslash-for-single-binary-tools.md)
+- [0002: Split personal apps into their own profile](0002-split-personal-apps-into-their-own-profile.md)
