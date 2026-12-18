@@ -1,50 +1,76 @@
 # Moving the dotfiles to nix
 
-Status: `flake.nix` builds a package profile, and imperishable-night
-installs it for `alpha`. The Mac installs it with `nix profile`, and its
-formulae are gone from the Brewfile (2026-11-05).
+This note tracks moving package installs to nix, so the dotfiles work on
+Linux hosts as well as the Mac. frork keeps creating the symlinks on
+every machine, with or without nix. The note covers how the layers
+split, what's done, what's left, and the reasoning that still shapes
+the remaining work. It doesn't cover the Ansible playbooks in `meta/`
+or the ramekin container image.
 
-This note records a plan to install packages with nix, so the dotfiles
-work on Linux hosts as well as the Mac. frork keeps creating the
-symlinks on every machine, with or without nix. The note covers the
-current setup, the Linux gap, how the work splits between nix and frork,
-a proposed order, and open questions. It doesn't cover the Ansible
-playbooks in `meta/` or the ramekin container image.
+## How the layers split
 
-## The current setup
+The following table lists what sets up each layer of a machine:
 
-The following table lists what sets up a machine today and where each
-layer goes under this plan:
+| Layer | Tool |
+|---|---|
+| CLI tools with dependency trees | The nix package profile in `flake.nix` |
+| Single-binary CLI tools | DotSlash files in `bin/` ([ADR 0001][adr-0001]) |
+| GUI apps | The nix profile for the chat apps, Zoom, and OmniWM; Homebrew casks, `Brewfile.personal`, and `mas` for the rest |
+| Symlinks | `frork/_dotfiles.fnl`, mostly whole directories (`~/.config`, `~/.claude`, `~/.hammerspoon`) |
+| macOS state | `frork/_defaults.fnl`, dockutil, `scutil` hostname, `chsh` |
+| One-off commands | frork: `bat cache`, the sketchybar restart |
+| Editor and shell plugins | vim.pack (with a lockfile), tpm, and zsh4humans |
 
-| Layer | Today | Planned |
-|---|---|---|
-| CLI tools | About 25 Homebrew formulae, plus about 30 DotSlash files in `bin/` | A nix package profile, with DotSlash for machines without nix |
-| GUI apps | About 20 casks, `Brewfile.personal`, and `mas` | Homebrew, optionally driven by nix-darwin |
-| Symlinks | `frork/_dotfiles.fnl`, mostly whole directories (`~/.config`, `~/.claude`, `~/.hammerspoon`) | frork, unchanged |
-| macOS state | `frork/_defaults.fnl`, dockutil, `scutil` hostname, `chsh` | frork, or nix-darwin later |
-| One-off commands | luarocks fennel for Hammerspoon, `bat cache`, sketchybar restart | frork |
-| Editor and shell plugins | vim.pack (with a lockfile), tpm, and zsh4humans | Unchanged |
+[adr-0001]: adr/0001-keep-dotslash-for-single-binary-tools.md
 
-Nix is already installed with the upstream installer (there's no
-`/nix/receipt.json`, which Determinate's installer writes), and
-`.config/nix/nix.conf` enables flakes. `nix profile` holds bash and
-nix-direnv, installed by hand. `.config/zsh/local.zsh` points
-`DIRENV_BASH` at that bash.
+## Where things stand
 
-## The Linux gap
+As of 2026-12-17:
 
-Almost nothing in the package layer runs on Linux. Of the 30 DotSlash
-files in `bin/`, 29 declare only `macos-aarch64`; shellcheck is the
-exception. frork is one of the 29, so frork can't bootstrap a Linux host
-either. The cause is the Rakefile: `dotslash_tag` reads only the
-`macos-aarch64` entry, and the update task writes only that platform
-(`Rakefile:85`).
+- `flake.nix` builds a `buildEnv` profile for aarch64-darwin,
+  aarch64-linux, and x86_64-linux. The Mac installs it with
+  `nix profile`, through `rake nix:install`, `nix:upgrade`, and
+  `nix:update`. imperishable-night installs it for `alpha`.
+- bash and nix-direnv come from the profile instead of hand installs.
+- neovim comes from [neovim-nightly-overlay][nno] instead of a Homebrew
+  HEAD build.
+- frork has Linux builds, and `frork/main.fnl` loads `_macos` only on
+  darwin.
+- 21 of the 33 DotSlash files in `bin/` have Linux entries.
+- The flake's devShell gives ramekin sessions on Linux the tools the Mac
+  has elsewhere: Lua, Fennel, mergiraf, shellcheck, and rex.
 
-The Brewfile formulae have no Linux counterpart beyond whatever each
-distro packages. The shell config is mostly portable already; `.zshrc`
-guards its one Homebrew call behind `type brew`.
+[nno]: https://github.com/nix-community/neovim-nightly-overlay
 
-## Links from frork
+The profile uses `buildEnv` with `nix profile` rather than home-manager,
+flakey-profile, `nix-env --set`, or nix-darwin system packages. That
+choice kept the existing `nix profile` format (`nix-env` refuses
+manifest version 3) and needs no extra tool. A stray
+`nix profile add` can still leave an element outside the flake.
+
+## Remaining work
+
+1. Finish frork's links-only entrypoint. `frork/main.fnl` still runs
+   `dscl` and `chsh`, `bat cache --build`, and the sketchybar restart on
+   every platform.
+2. Add Linux entries to the 12 Mac-only DotSlash files: bat, difft,
+   efm-langserver, fd, git-lfs, hyperfine, rg, tea, yamlfmt, zoekt,
+   zoekt-git-index, and zoekt-index.
+3. Move the `DIRENV_BASH` export into tracked config, set only on macOS.
+   It lives in `.config/zsh/local.zsh`, which isn't tracked, so another
+   Mac would run nix-direnv under the system bash 3.2. nix-direnv needs
+   bash 4 or later.
+4. Decide which of the Brewfile's 25 formulae move to the profile.
+   Portable ones such as ffmpeg, restic, and the language servers could;
+   sketchybar and dockutil are Mac-only. universal-ctags builds from
+   HEAD for a reason nobody remembers, so a nixpkgs release is probably
+   fine.
+5. Hook frork into the profile switch, so one command applies both.
+6. Update `bootstrap.sh` to install nix where possible and run the same
+   switch. Today it installs Homebrew and DotSlash, then runs frork.
+7. Optionally, add nix-darwin.
+
+## Why frork keeps the links
 
 The config directories must stay live. Syncthing edits them, agents
 write into `~/.claude` constantly, and changes take effect without a
@@ -61,98 +87,9 @@ symlink script for config, and nix for packages and user services.
 
 [jade]: https://jade.fyi/blog/use-nix-less/
 
-frork needs two changes to run on Linux:
-
-- A Linux build. Its DotSlash file points only at
-  `frork-aarch64-apple-darwin.tar.gz` from the kejadlen/frork releases.
-- A links-only entrypoint. `frork/main.fnl` calls `brew`, `dscl` and
-  `chsh`, `bat cache`, and sketchybar unconditionally.
-  `frork/_dotfiles.fnl` is close to standing alone, but it needs to load
-  without `_macos`.
-
 On Linux, the `~/.config` link also brings along Mac-only directories
 like `omniwm` and `sketchybar`. Nothing reads them there, so they
 aren't worth splitting out.
-
-## Packages from nix
-
-[ADR 0001](adr/0001-keep-dotslash-for-single-binary-tools.md) keeps the
-single-binary tools on DotSlash, so this section's move from DotSlash
-to nixpkgs won't happen.
-
-Most DotSlash tools are in nixpkgs: age, bat, difftastic, direnv,
-efm-langserver, fd, fzf, gh, git-lfs, hyperfine, jujutsu, jq, just,
-ripgrep, shellcheck, sops, tea, tree-sitter, yamlfmt, yt-dlp, zizmor,
-zoekt, and zoxide. So are the portable formulae, such as tmux, zsh,
-neovim, entr, eza, ffmpeg, restic, and the language servers. One package
-list then covers both platforms.
-
-The exceptions are frork, ramekin, ranger, and cq. Each needs either a
-`flake.nix` (in its own repo, or a package expression here) or Linux
-entries in its DotSlash file.
-
-Moving a tool from DotSlash to nixpkgs trades per-tool version pins for
-one lockfile. nixpkgs-unstable usually trails upstream releases by days
-to weeks, which matters most for fast-moving tools like jj.
-
-Three formulae build from HEAD. neovim and tree-sitter can come from
-[neovim-nightly-overlay][nno]. fennel-ls HEAD comes from the personal
-Homebrew tap and would need its own derivation. universal-ctags is on
-HEAD for a reason nobody remembers, so a nixpkgs release is probably
-fine.
-
-[nno]: https://github.com/nix-community/neovim-nightly-overlay
-
-### Choosing the package profile
-
-Every option below builds a nix profile: a symlink to numbered
-generations, each one a store path. All of them give atomic switches and
-rollbacks. They differ in how the next generation is built, what else
-they manage, and which profile format they write. The current profile
-was created by `nix profile` (manifest version 3), and `nix-env` refuses
-to operate on that format.
-
-The following table compares the options:
-
-| Option | Pros | Cons |
-|---|---|---|
-| home-manager | Manages user services such as `services.syncthing` (launchd on macOS, systemd on Linux). frork can run from a `home.activation` step after `writeBoundary`, so one switch does both jobs. | Evaluates the whole module system for what is mostly a package list. Adds a large tool to learn and keep updated. |
-| [flakey-profile][fp] | Replaces the whole profile on each switch, so stray imperative installs can't linger. Its `pin` command points the flake registry and channels at the locked nixpkgs. | Uses `nix-env`, so it needs a fresh profile. Manages packages only, and the last commit is from April 2024. |
-| `buildEnv` with `nix-env --set` | Does what flakey-profile does in about ten lines, with no dependency. | Needs a fresh profile. A registry pin must be written by hand, including the `-source` path check from NixOS/nix#7075. |
-| `buildEnv` with `nix profile` | Keeps the existing profile format. Needs no dependency, since `nix profile upgrade` and `nix profile rollback` do the rest. | A stray `nix profile install` adds an element outside the flake. A registry pin must be written by hand. |
-| nix-darwin or NixOS system packages | One switch covers system settings and packages. | Unavailable on other Linux distros. Packages go into the system profile, which root manages. |
-| Hand-run `nix profile install`, as today | Needs no setup. | Has no declarative list, so each machine drifts. |
-
-[fp]: https://github.com/lf-/flakey-profile
-
-flakey-profile, also by jade, is a thin wrapper: `pkgs.buildEnv` for the
-package list, plus one-line `switch` and `rollback` scripts around
-`nix-env --set` and `nix-env --rollback`. Both hand-rolled options start
-from the same `buildEnv`:
-
-```nix
-packages.${system}.profile = pkgs.buildEnv {
-  name = "profile";
-  paths = with pkgs; [ bash nix-direnv jujutsu ripgrep tmux zsh ];
-};
-```
-
-With `nix profile`, install it once with `nix profile add .#profile`,
-then run `nix profile upgrade profile` after each edit.
-
-Every option except home-manager leaves frork and syncthing to a wrapper
-script. The script runs `frork satisfy` and then the switch, and a
-machine without nix runs the same script minus the switch. Syncthing
-then needs its own service setup on each platform.
-
-Whichever option wins, bash and nix-direnv move from hand installs into
-the package list.
-
-bash is there only for nix-direnv, which needs bash 4 or later; macOS
-ships 3.2. The `DIRENV_BASH` export that points direnv at it lives in
-`.config/zsh/local.zsh`, which isn't tracked, so another Mac would run
-nix-direnv under 3.2. Once bash is in the package list, move the export
-into tracked config and set it only on macOS.
 
 ## Machines without nix
 
@@ -161,9 +98,8 @@ as locked-down servers or container images, frork and DotSlash cover the
 machine:
 
 - frork creates the same links.
-- `bin/` provides the single-binary tools, once the Rakefile's
-  `update_dotslash_release` writes `linux-x86_64` and `linux-aarch64`
-  entries. Most of those projects publish Linux release assets.
+- `bin/` provides the single-binary tools, once each DotSlash file has
+  Linux entries.
 - zsh, tmux, neovim, and other tools with a dependency tree come from
   the distro, at whatever versions it ships.
 
@@ -220,20 +156,6 @@ Homebrew's `lua@5.4`. nix could provide `lua54Packages.fennel` instead,
 but `.hammerspoon/init.lua` would then need a nix store path on
 `package.path`.
 
-## Proposed order
-
-1. Split frork's manifests so the links load without the macOS parts,
-   and publish a Linux build of frork.
-2. Add `flake.nix` with a package profile holding the portable formulae,
-   bash, and nix-direnv. Hook frork into the switch, and remove the
-   hand-installed `nix profile` entries.
-3. Bring up one Linux host with the same flake.
-4. Extend the Rakefile to write Linux DotSlash entries, for machines
-   without nix and for the tools nixpkgs doesn't have.
-5. Update `bootstrap.sh` to install nix where possible and run the same
-   switch.
-6. Optionally, add nix-darwin.
-
 ## Risks
 
 Nix flakes in a git repo only see files that are in the git index. In a
@@ -248,12 +170,13 @@ don't, since frork's links point straight at the repo.
 
 ## Open questions
 
-- Which Linux hosts: a desktop, servers (the `meta/` playbooks cover
-  `ramble-hard` and a Pi), development VMs, or containers?
+- Which Linux hosts beyond imperishable-night: a desktop, servers (the
+  `meta/` playbooks cover `ramble-hard` and a Pi), development VMs, or
+  containers?
 - NixOS or another distro? On NixOS, packages would likely move into the
   system configuration; frork's links stay the same.
-- Which architectures? A Pi needs `aarch64-linux`.
-- Which option builds the package profile?
+- Which architectures? A Pi needs `aarch64-linux`, which the flake
+  already builds.
 
 ---
 
