@@ -62,7 +62,7 @@
 (set _G.screen-watcher
      (screen.watcher.new (debounce 1.0
                                    (fn []
-                                     (log:i "Screen configuration changed, reloading sketchybar")
+                                     (log.i "Screen configuration changed, reloading sketchybar")
                                      (execute "/opt/homebrew/bin/sketchybar --reload")))))
 
 (_G.screen-watcher:start)
@@ -74,9 +74,10 @@
 (fn watch-omniwm []
   (set _G.omniwm-watcher
        (hs.task.new (.. (os.getenv :HOME) :/.nix-profile/bin/omniwmctl)
-                    (fn [rc _ err]
-                      (log:w "omniwmctl watch exited" rc err)
-                      (hs.timer.doAfter 5 watch-omniwm))
+                    (fn [rc out err]
+                      (log.w "omniwmctl watch exited" rc out err)
+                      ;; An unreferenced timer can be collected before it fires.
+                      (set _G.omniwm-retry (hs.timer.doAfter 5 watch-omniwm)))
                     [:watch
                      "workspace-bar,active-workspace"
                      :--reconnect
