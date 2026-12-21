@@ -55,9 +55,7 @@
               ++ lib.optionals stdenv.hostPlatform.isDarwin [
                 discord
                 omniwm
-                signal-desktop
                 slack
-                telegram-desktop
                 zoom-us
               ];
           };
@@ -66,7 +64,11 @@
         // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
           personal = pkgs.buildEnv {
             name = "personal";
-            paths = with pkgs; [ whatsapp-for-mac ];
+            paths = with pkgs; [
+              signal-desktop
+              telegram-desktop
+              whatsapp-for-mac
+            ];
           };
         }
       );
