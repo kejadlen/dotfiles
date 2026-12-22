@@ -20,6 +20,13 @@
   (ok :symlink (.. mailmate :Tags.plist)
       "~/.dotfiles/macos/MailMate/Tags.plist"))
 
+;; Glide reads native messaging manifests from its own directory, but apps
+;; like 1Password only install them for Firefox.
+(let [glide "~/Library/Application Support/Glide Browser"]
+  (ok :directory glide)
+  (ok :symlink (.. glide :/NativeMessagingHosts)
+      "~/Library/Application Support/Mozilla/NativeMessagingHosts"))
+
 ;; Rex over ssh:// looks for rex in ~/.local/bin, outside the app bundle.
 (ok :directory "~/.local/bin")
 (ok :symlink "~/.local/bin/rex"
