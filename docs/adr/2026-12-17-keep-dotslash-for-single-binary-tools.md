@@ -1,4 +1,4 @@
-# 0001: Keep DotSlash for single-binary tools
+# Keep DotSlash for single-binary tools
 
 Date: 2026-12-17
 

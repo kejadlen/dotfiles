@@ -1,4 +1,4 @@
-# 0003: List DotSlash releases on the Renovate dashboard
+# List DotSlash releases on the Renovate dashboard
 
 Date: 2026-12-26
 
@@ -8,7 +8,7 @@ Accepted.
 
 ## Context
 
-[0001](0001-keep-dotslash-for-single-binary-tools.md) left DotSlash
+[2026-12-17](2026-12-17-keep-dotslash-for-single-binary-tools.md) left DotSlash
 updates manual through `rake dotslash:<name>`, so pins drift when nobody
 runs it. Renovate now watches the repository through the hosted Mend
 app on the GitHub mirror, as it does for boxen, and a regex manager can

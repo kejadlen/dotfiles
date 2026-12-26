@@ -1,4 +1,4 @@
-# 0002: Split personal apps into their own profile
+# Split personal apps into their own profile
 
 Date: 2026-12-21
 

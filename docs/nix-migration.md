@@ -14,14 +14,14 @@ The following table lists what sets up each layer of a machine:
 | Layer | Tool |
 |---|---|
 | CLI tools with dependency trees | The nix package profile in `flake.nix` |
-| Single-binary CLI tools | DotSlash files in `bin/` ([ADR 0001][adr-0001]) |
+| Single-binary CLI tools | DotSlash files in `bin/` ([ADR 2026-12-17][adr-dotslash]) |
 | GUI apps | The nix profile for the chat apps, Zoom, and OmniWM; Homebrew casks, `Brewfile.personal`, and `mas` for the rest |
 | Symlinks | `frork/_dotfiles.fnl`, mostly whole directories (`~/.config`, `~/.claude`, `~/.hammerspoon`) |
 | macOS state | `frork/_defaults.fnl`, dockutil, `scutil` hostname, `chsh` |
 | One-off commands | frork: `bat cache`, the sketchybar restart |
 | Editor and shell plugins | vim.pack (with a lockfile), tpm, and zsh4humans |
 
-[adr-0001]: adr/0001-keep-dotslash-for-single-binary-tools.md
+[adr-dotslash]: adr/2026-12-17-keep-dotslash-for-single-binary-tools.md
 
 ## Where things stand
 

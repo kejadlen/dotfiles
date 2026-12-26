@@ -19,7 +19,7 @@ Renovate can't recompute a DotSlash file's digests, so DotSlash updates
 never get a pull request on their own. They wait under "Pending
 Approval" on the Dependency Dashboard instead. Update one with its
 `rake dotslash:<name>` task, or by hand for the files with no task (see
-[ADR 0003](adr/0003-list-dotslash-releases-on-the-renovate-dashboard.md)).
+[ADR 2026-12-26](adr/2026-12-26-list-dotslash-releases-on-the-renovate-dashboard.md)).
 Don't tick one there: the pull request it opens bumps the tag but keeps
 the old digests.
 
