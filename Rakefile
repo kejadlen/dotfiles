@@ -191,6 +191,11 @@ namespace :dotslash do
     update_dotslash_release(name: "cq", repo: "technicalpickles/cq", dotslash: "cq")
   end
 
+  desc "Update fry"
+  task(:fry) do
+    update_dotslash_release(name: "fry", repo: "kejadlen/fry", dotslash: "fry")
+  end
+
   desc "Update gh"
   task(:gh) do
     path = ->(asset) { "#{asset.delete_suffix(".tar.gz").delete_suffix(".zip")}/bin/gh" }
@@ -276,8 +281,9 @@ namespace :dotslash do
     age-keygen
     cq
     direnv
-    fzf
     frork
+    fry
+    fzf
     gh
     jeans
     jj
