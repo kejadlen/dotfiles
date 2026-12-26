@@ -1,0 +1,56 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["nix", "git-submodules", "custom.regex"],
+  "nix": { "enabled": true },
+  "git-submodules": {
+    "enabled": true,
+    "commitMessagePrefix": "submodules:"
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "commitMessagePrefix": "nix:",
+    "commitMessageAction": "update"
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "GitHub release tags in DotSlash files",
+      "managerFilePatterns": ["/^bin/[^/]+$/"],
+      "matchStrings": [
+        "\"https://github\\.com/(?<depName>[^/\"]+/[^/\"]+)/releases/download/(?<currentValue>[^/\"]+)/"
+      ],
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Gitea release tags in DotSlash files",
+      "managerFilePatterns": ["/^bin/[^/]+$/"],
+      "matchStrings": [
+        "\"https://gitea\\.com/(?<depName>[^/\"]+/[^/\"]+)/releases/download/(?<currentValue>[^/\"]+)/"
+      ],
+      "datasourceTemplate": "gitea-releases"
+    }
+  ],
+  "timezone": "America/Los_Angeles",
+  "schedule": ["* 0-5 * * 1"],
+  "rebaseWhen": "behind-base-branch",
+  "semanticCommits": "disabled",
+  "packageRules": [
+    {
+      "description": "Renovate can't recompute a DotSlash file's digests, so list releases on the Dependency Dashboard and update with rake instead",
+      "matchManagers": ["custom.regex"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Tags are v<yyyy>-<mm>-<dd>[-<hhmm>]+<sha>, with the + URL-encoded in DotSlash URLs",
+      "matchPackageNames": ["kejadlen/*"],
+      "versioning": "regex:^v(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})(?:-(?<build>\\d{4}))?(?:\\+|%2B)[0-9a-f]+$"
+    },
+    {
+      "description": "tmux is unused; remove with the submodule",
+      "matchDepNames": [".config/tmux/plugins/tpm"],
+      "enabled": false
+    }
+  ]
+}
