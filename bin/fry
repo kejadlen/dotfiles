@@ -4,55 +4,55 @@
   "name": "fry",
   "platforms": {
     "macos-aarch64": {
-      "size": 1467916,
+      "size": 2458499,
       "hash": "blake3",
-      "digest": "806c93800a38a28c5ed6a859e7282d60ab44282984854c7b80226b2e28d71522",
+      "digest": "732f4337c0abffa0fe6050ab9c382366988a3f23e0194b43876a976997f372d3",
       "format": "tar.gz",
       "path": "fry",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/fry/releases/download/v2026-12-28-0108%2Bc1f2c32/fry-aarch64-apple-darwin.tar.gz"
+          "url": "https://github.com/kejadlen/fry/releases/download/v2026-12-28-1801%2B3de6108/fry-aarch64-apple-darwin.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/fry",
-          "tag": "v2026-12-28-0108+c1f2c32",
+          "tag": "v2026-12-28-1801+3de6108",
           "name": "fry-aarch64-apple-darwin.tar.gz"
         }
       ]
     },
     "linux-x86_64": {
-      "size": 1675631,
+      "size": 2881971,
       "hash": "blake3",
-      "digest": "1b41fe2f8d797610f869e6b81a7b60babe8f17e68ee8c6d00805ead74a02e2b5",
+      "digest": "3d1cd8b0e10605fa51f66c5c6b060fd263f11f4e6011a0b74802f01596e89633",
       "format": "tar.gz",
       "path": "fry",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/fry/releases/download/v2026-12-28-0108%2Bc1f2c32/fry-x86_64-unknown-linux-musl.tar.gz"
+          "url": "https://github.com/kejadlen/fry/releases/download/v2026-12-28-1801%2B3de6108/fry-x86_64-unknown-linux-musl.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/fry",
-          "tag": "v2026-12-28-0108+c1f2c32",
+          "tag": "v2026-12-28-1801+3de6108",
           "name": "fry-x86_64-unknown-linux-musl.tar.gz"
         }
       ]
     },
     "linux-aarch64": {
-      "size": 1641758,
+      "size": 2773369,
       "hash": "blake3",
-      "digest": "d8673c833c88d6252edb7b0956c88696a45c49e321be3980de13c4789f02fb37",
+      "digest": "9bff3f4fb07734c666911b8e3ddbf35d6d4fb8eaeab7a4c5195da1fb5d829744",
       "format": "tar.gz",
       "path": "fry",
       "providers": [
         {
-          "url": "https://github.com/kejadlen/fry/releases/download/v2026-12-28-0108%2Bc1f2c32/fry-aarch64-unknown-linux-musl.tar.gz"
+          "url": "https://github.com/kejadlen/fry/releases/download/v2026-12-28-1801%2B3de6108/fry-aarch64-unknown-linux-musl.tar.gz"
         },
         {
           "type": "github-release",
           "repo": "https://github.com/kejadlen/fry",
-          "tag": "v2026-12-28-0108+c1f2c32",
+          "tag": "v2026-12-28-1801+3de6108",
           "name": "fry-aarch64-unknown-linux-musl.tar.gz"
         }
       ]

@@ -17,7 +17,7 @@ main() {
     local selection
     # Listing and preview match FZF_CTRL_T_COMMAND/OPTS in .zshrc.
     selection=$(fd --type f --strip-cwd-prefix --hidden --follow --exclude .git |
-        fry --preview 'bat -n --color=always {}') || exit 0
+        fry --frecency cwd --preview 'bat -n --color=always {}') || exit 0
 
     # The bytes are typed onto the command line, so quote like the inline
     # widget's ${(q)…}: a raw space would split the filename.
