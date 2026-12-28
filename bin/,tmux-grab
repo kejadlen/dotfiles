@@ -74,7 +74,7 @@ main() {
     [[ -n "$pane_text" ]] || { refocus; exit 0; }
 
     # Saved to a file so the preview subprocess -- a separate invocation of
-    # this script, spawned by fzf once per highlighted item -- can look up
+    # this script, spawned by fry once per highlighted item -- can look up
     # context for that item without re-capturing the pane itself.
     # Not local: the EXIT trap runs after main returns, when locals are gone.
     pane_file=$(mktemp)
@@ -83,7 +83,7 @@ main() {
     export PANE_GRAB_FILE="$pane_file"
 
     # tail -r reverses line order so the most recent scrollback surfaces
-    # first in the fzf list, while keeping left-to-right token order within
+    # first in the fry list, while keeping left-to-right token order within
     # each line.
     local pane_text_reversed
     pane_text_reversed=$(tail -r <<<"$pane_text")
@@ -147,31 +147,14 @@ main() {
     ' | sort -t $'\t' -k1,1n -k2,2n | cut -f3-)
     [[ -n "$tokens" ]] || { refocus; exit 0; }
 
-    # Float via fzf's own tmux popup, unless the caller already gave us a
-    # floating container (e.g. a tmux binding running this in a floating
-    # pane), where --tmux would open a redundant, conflicting nested popup.
-    # FZF_DEFAULT_OPTS (.zshrc) carries its own --tmux default too, so it's
-    # cleared here — otherwise it fires regardless of our own --tmux flag.
-    local tmux_opts=(--tmux "80%,60%")
-    # Rex mode always runs inside the layer float, like IN_TMUX_FLOAT.
-    [[ -n "${IN_TMUX_FLOAT:-}" || $mode == rex ]] && tmux_opts=()
-
-    # --expect reports which key completed the selection: it's the first
-    # line of output, empty unless ctrl-y/ctrl-o was the trigger, with the
-    # selected token on the following line.
+    # fry takes the whole terminal, which both entry points give it as a
+    # float. With --accept, the first output line names the accepting key
+    # (enter, ctrl-y, or ctrl-o) and the selected token follows.
     local result
-    # macOS ships bash 3.2 (last GPLv2 release); under set -u, "${arr[@]}"
-    # on an empty array throws "unbound variable" there (fixed in bash 4.4).
-    # The +"${arr[@]}" form works around it for both empty and populated arrays.
-    result=$(printf '%s\n' "$tokens" | FZF_DEFAULT_OPTS='' fzf --no-multi --select-1 --no-margin --no-padding \
-        "${tmux_opts[@]+"${tmux_opts[@]}"}" \
-        --layout reverse \
-        --height 100% \
-        --highlight-line --info inline-right \
-        --header 'enter: insert  ctrl-y: copy  ctrl-o: open' --header-first \
-        --expect ctrl-y,ctrl-o \
-        --preview "\"$0\" __preview__ {}" \
-        --border-label ' grab ') || true
+    result=$(printf '%s\n' "$tokens" | fry \
+        --header 'enter: insert  ctrl-y: copy  ctrl-o: open' \
+        --accept ctrl-y,ctrl-o \
+        --preview "\"$0\" __preview__ {}") || true
     # Covers the cancel path too: refocus before deciding anything about the
     # result, so every exit after this point leaves focus on the right pane.
     refocus
@@ -208,7 +191,7 @@ main() {
     esac
 }
 
-# Renders the preview pane for the item currently highlighted in fzf: the
+# Renders the preview pane for the item currently highlighted in fry: the
 # 2 lines of scrollback on either side of that item's most recent occurrence,
 # with the match itself bolded. Invoked as a fresh instance of this script
 # (via the --preview flag above), so it reads the captured pane text from the
