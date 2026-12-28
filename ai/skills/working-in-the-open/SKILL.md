@@ -1,6 +1,6 @@
 ---
 name: working-in-the-open
-description: Use when making design decisions during implementation — routes rationale to the right venue (commits, task comments, code comments, or documentation) based on how durable the context needs to be
+description: Use when making design decisions during implementation — routes rationale to the right venue (commits, task comments, code comments, documentation, or ADRs) based on how durable the context needs to be
 user-invocable: false
 ---
 
@@ -14,6 +14,7 @@ Capture design decisions as you work. The diff shows *what* changed; written doc
 - User says "I'm working on the X issue in [tracker]"
 - Continuing work on a previously linked issue
 - Making a non-obvious design choice during implementation
+- A discussion settles on one path among several valid options
 
 ## Core principle
 
@@ -21,7 +22,7 @@ Every non-trivial design decision deserves a written record. The question isn't 
 
 ## Where decisions belong
 
-Route each decision to the venue that matches how long the context needs to last. These four venues form a durability scale — from the most ephemeral to the most lasting:
+Route each decision to the venue that matches how long the context needs to last. These five venues form a durability scale — from the most ephemeral to the most lasting:
 
 ### Commits
 
@@ -43,9 +44,17 @@ A code comment answers "why does this work this way?" at the point where the que
 
 ### Documentation
 
-Use for decisions that outlive any single change, task, or block of code. Architectural patterns, conventions, API design rationale, or anything a new contributor would need to understand the system. These belong in READMEs, ADRs, design docs, or wherever the project keeps its lasting documentation.
+Use for decisions that outlive any single change, task, or block of code. Architectural patterns, conventions, API design rationale, or anything a new contributor would need to understand the system. These belong in READMEs, design docs, or wherever the project keeps its lasting documentation.
 
 If a decision will matter to someone who never sees the issue, the diff, or the specific code, it belongs in documentation.
+
+### Architecture decision records
+
+Use when a discussion settles on one path among several valid options. An ADR records the options weighed, the one chosen, and why — what a later reader needs before reversing the choice. Status quo and constraints that nobody weighed against an alternative don't need one.
+
+Documentation describes how things are and changes with them; an ADR is a snapshot of one decision. An accepted record doesn't change. A later decision that reverses it gets its own record and marks the old one superseded.
+
+Follow the project's existing ADR directory and format, often `docs/adr/` with a README. Without one, write a file per decision named `YYYY-MM-DD-short-slug.md` (calendar-dated, not sequentially numbered), dated the day the decision was made, with Status, Context, Decision, and Consequences sections.
 
 ## What isn't a design decision
 
@@ -61,19 +70,20 @@ The test: would a teammate reading this six months from now learn something they
 
 ## Milestones worth documenting
 
-| Milestone                    | Where it usually belongs | Content                                                    |
-| ---------------------------- | ------------------------ | ---------------------------------------------------------- |
-| Why this change, not another | Commit message           | The problem, the chosen approach, the rejected alternative |
-| Choice between approaches    | Task comment or commit   | What was decided, what was rejected, why                   |
-| Blocker or scope change      | Task comment             | What happened, how the approach adjusted                   |
-| Non-obvious implementation   | Code comment             | The constraint or tradeoff that explains the code          |
-| Architectural pattern        | Documentation            | The pattern, when to use it, why it was chosen             |
-| Summary of a body of work    | Task comment             | Synthesis of decisions, scope adjustments, PR links        |
+| Milestone                            | Where it usually belongs | Content                                                    |
+| ------------------------------------ | ------------------------ | ---------------------------------------------------------- |
+| Why this change, not another         | Commit message           | The problem, the chosen approach, the rejected alternative |
+| Choice between approaches            | Task comment or commit   | What was decided, what was rejected, why                   |
+| Blocker or scope change              | Task comment             | What happened, how the approach adjusted                   |
+| Non-obvious implementation           | Code comment             | The constraint or tradeoff that explains the code          |
+| Architectural pattern                | Documentation            | The pattern, when to use it, why it was chosen             |
+| Settled choice between valid options | ADR                      | The options, the choice, why it won, what follows          |
+| Summary of a body of work            | Task comment             | Synthesis of decisions, scope adjustments, PR links        |
 
 ## Workflow for task comments
 
 1. **Detect** — note issue context when referenced.
-2. **Filter** — after committing, ask: "Were there decisions invisible in the diff?" If yes, determine whether they belong in a task comment, code comment, or documentation.
+2. **Filter** — after committing, ask: "Were there decisions invisible in the diff?" If yes, determine whether they belong in a task comment, code comment, documentation, or an ADR.
 3. **Draft** — write the update in clear prose. Focus on reasoning.
 4. **Present** — show the draft to the user: "I'd like to document this on the issue. Here's the draft: [content]. Post this?"
 5. **Confirm** — wait for user approval before posting.
