@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Usage: statusline.sh [--short-model]
 #   --short-model  Show abbreviated model name (e.g., "sonnet-4.5")
 #   Default shows the full model ID
