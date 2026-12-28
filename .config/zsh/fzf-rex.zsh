@@ -13,7 +13,7 @@
 # silently execute nothing on some builds, so the command is one line.
 
 fzf-file-widget-rex() {
-    if [[ -n "${REX_SESSION:-}" ]]; then
+    if [[ -n "${REX_BLOCK:-}" ]]; then
         __fzf_rex_pick
     else
         zle fzf-file-widget
@@ -25,8 +25,8 @@ __fzf_rex_pick() {
     command -v rex jq >/dev/null || return 1
 
     local picker="${HOME}/.dotfiles/bin/,f"
-    local cmd="t=\$(mktemp); ${(q)picker} \"\$t\"; if [[ -s \"\$t\" ]]; then rex block call -s ${(q)REX_SESSION} -b ${(q)REX_BLOCK} write \"\$(jq -cRs 'rtrimstr(\"\n\") | {data:.}' \"\$t\")\" >/dev/null; fi; rm -f \"\$t\"; rex focus -s ${(q)REX_SESSION} ${(q)REX_BLOCK} >/dev/null 2>&1 || true"
-    rex api call -s "$REX_SESSION" session.new_layer \
+    local cmd="t=\$(mktemp); ${(q)picker} \"\$t\"; if [[ -s \"\$t\" ]]; then rex block call -s ${(q)REX_BLOCK} -b ${(q)REX_BLOCK} write \"\$(jq -cRs 'rtrimstr(\"\n\") | {data:.}' \"\$t\")\" >/dev/null; fi; rm -f \"\$t\"; rex focus -s ${(q)REX_BLOCK} ${(q)REX_BLOCK} >/dev/null 2>&1 || true"
+    rex api call -s "$REX_BLOCK" session.new_layer \
         "$(jq -n --arg c "$cmd" --arg cwd "$PWD" --arg path "$PATH" \
             '{bounds: [0.1, 0.2, 0.8, 0.6], focus: true,
               layout: {block: {flavor: "com.superlogical.terminal.shell",

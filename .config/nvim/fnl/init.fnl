@@ -191,8 +191,8 @@
                      (if vim.env.TMUX
                          (vim.system [:tmux :select-pane :-t vim.env.TMUX_PANE
                                       (. tmux-flag key)])
-                         vim.env.REX_SESSION
-                         (vim.system [:rex :api :call :-s vim.env.REX_SESSION
+                         vim.env.REX_BLOCK
+                         (vim.system [:rex :api :call :-s vim.env.REX_BLOCK
                                       :session.focus_direction
                                       (vim.json.encode {:direction (. rex-direction key)})])))))]
   (each [key _ (pairs rex-direction)]
