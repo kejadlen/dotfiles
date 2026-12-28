@@ -28,5 +28,4 @@
 
 ;; TODO
 ;; - install neovim plugins
-;; - install tmux plugins
 ;; - install numderline

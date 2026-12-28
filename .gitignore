@@ -32,8 +32,6 @@ private
 !.config/sketchybar
 !.config/starship
 !.config/starship.toml
-!.config/tmux
-.config/tmux/plugins
 !.config/wezterm
 !.config/yabai
 !.config/zsh

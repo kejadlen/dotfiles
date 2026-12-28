@@ -46,11 +46,6 @@
       "description": "Tags are v<yyyy>-<mm>-<dd>[-<hhmm>]+<sha>, with the + URL-encoded in DotSlash URLs",
       "matchPackageNames": ["kejadlen/*"],
       "versioning": "regex:^v(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})(?:-(?<build>\\d{4}))?(?:\\+|%2B)[0-9a-f]+$"
-    },
-    {
-      "description": "tmux is unused; remove with the submodule",
-      "matchDepNames": [".config/tmux/plugins/tpm"],
-      "enabled": false
     }
   ]
 }

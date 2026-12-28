@@ -11,7 +11,7 @@ hosted Mend Renovate app watches the GitHub mirror,
 - The nix manager keeps `flake.lock` and `.config/ramekin/flake.lock`
   current with weekly lock file maintenance, titled `nix: update`.
 - The git-submodules manager bumps `src/fzf-git.sh` to the head of its
-  branch. It skips tpm, which goes away with the tmux config.
+  branch.
 - Two regex managers read the release tag from each GitHub and Gitea
   download URL in a `bin/` DotSlash file.
 

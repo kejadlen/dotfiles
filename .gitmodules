@@ -3,7 +3,3 @@
 	url = https://github.com/kejadlen/fzf-git.sh.git
 	branch = main
 	shallow = true
-[submodule "tpm"]
-	path = .config/tmux/plugins/tpm
-	url = https://github.com/tmux-plugins/tpm
-	branch = master
