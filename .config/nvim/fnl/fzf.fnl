@@ -1,8 +1,14 @@
 ;; https://github.com/junegunn/fzf/blob/master/README-VIM.md
 
+(fn env? [name]
+  (not= "" (or (os.getenv name) "")))
+
+(local rex? (and (env? :REX_BLOCK) (not (env? :TMUX))))
+
 (fn init-keymaps []
   (vim.keymap.set :n :<leader>b ":Buffers<cr>" {:noremap true})
-  (vim.keymap.set :n :<leader>f ":Files<cr>" {:noremap true})
+  (vim.keymap.set :n :<leader>f (if rex? (. (require :fry) :files) ":Files<cr>")
+                  {:noremap true})
   (vim.keymap.set :n :<leader>t ":Tags<cr>" {:noremap true})
   (vim.keymap.set :n :<leader>g ":Rg<cr>" {:noremap true}))
 

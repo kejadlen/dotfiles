@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+# Runs fry for Neovim, inside the Rex float that .config/nvim/fnl/fry.fnl
+# opens. SOURCE is a shell command that prints the records. The accept key and
+# the picked value go over RPC to the Neovim listening on SERVER, in the block
+# OPENER, tagged with ID so it knows which picker they answer.
+#
+# Usage: ,nvim-fry SERVER OPENER ID SOURCE [FRY_OPTION...]
+
+set -euo pipefail
+if [[ "${TRACE-0}" == "1" ]]; then
+    set -o xtrace
+fi
+
+main() {
+    local server=$1 opener=$2 id=$3 source=$4
+    shift 4
+
+    local result status=0
+    result=$(sh -c "$source" | fry --accept ctrl-t,ctrl-v,ctrl-x "$@") || status=$?
+
+    # Exit 2 is a fry error: leave the float open so it's readable.
+    if [[ -z "$result" ]] && ((status == 2)); then
+        exit 2
+    fi
+
+    if [[ -n "$result" ]]; then
+        local key=${result%%$'\n'*}
+        local value=${result#*$'\n'}
+        # Vimscript escapes a single quote by doubling it.
+        local quote="'"
+        value=${value//$quote/$quote$quote}
+        nvim --server "$server" \
+            --remote-expr "v:lua.require'fry'.accept($id, '$key', '$value')" >/dev/null
+    fi
+
+    # Closing a focused layer doesn't hand focus back to the opener.
+    rex focus --session "$opener" "$opener" >/dev/null 2>&1 || true
+
+    # Rex keeps a float open when its command exits within a second or so.
+    rex block close --session "$REX_BLOCK" "$REX_BLOCK" >/dev/null 2>&1 || true
+}
+
+main "$@"

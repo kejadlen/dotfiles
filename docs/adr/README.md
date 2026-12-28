@@ -22,3 +22,4 @@ Each record has these sections:
 - [2026-12-17: Keep DotSlash for single-binary tools](2026-12-17-keep-dotslash-for-single-binary-tools.md)
 - [2026-12-21: Split personal apps into their own profile](2026-12-21-split-personal-apps-into-their-own-profile.md)
 - [2026-12-26: List DotSlash releases on the Renovate dashboard](2026-12-26-list-dotslash-releases-on-the-renovate-dashboard.md)
+- [2026-12-28: Run Neovim pickers through fry in Rex floats](2026-12-28-run-neovim-pickers-in-rex-floats.md)
