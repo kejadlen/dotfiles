@@ -66,6 +66,7 @@
             just
             nodejs
             ranger
+            renovate # Includes renovate-config-validator.
             ripgrep
             zizmor
           ];
