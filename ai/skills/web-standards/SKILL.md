@@ -25,21 +25,21 @@ carries accessibility along with it.
 Before adding a library or hand-rolling behavior, check whether the
 platform has a built-in. The following replace common dependencies:
 
-| Need | Platform feature |
-|------|------------------|
-| Modals | `<dialog>` with `showModal()` |
-| Menus, tooltips, toasts | `popover` attribute |
-| Disclosure, accordions | `<details>` and `<summary>`, grouped with `name` |
-| Form validation | Constraint validation: `required`, `pattern`, `:user-invalid` |
-| Parent and state selectors | `:has()` |
-| Component-level responsiveness | Container queries |
-| Preprocessor nesting | Native CSS nesting |
-| Page and state transitions | View transitions |
-| Positioning relative to another element | Anchor positioning |
-| Date, number, and list formatting | `Intl.*` |
-| URL parsing and query strings | `URL`, `URLSearchParams` |
-| Cancellable requests | `fetch` with `AbortController` |
-| Deep copies | `structuredClone()` |
+| Need                                    | Platform feature                                              |
+| --------------------------------------- | ------------------------------------------------------------- |
+| Modals                                  | `<dialog>` with `showModal()`                                 |
+| Menus, tooltips, toasts                 | `popover` attribute                                           |
+| Disclosure, accordions                  | `<details>` and `<summary>`, grouped with `name`              |
+| Form validation                         | Constraint validation: `required`, `pattern`, `:user-invalid` |
+| Parent and state selectors              | `:has()`                                                      |
+| Component-level responsiveness          | Container queries                                             |
+| Preprocessor nesting                    | Native CSS nesting                                            |
+| Page and state transitions              | View transitions                                              |
+| Positioning relative to another element | Anchor positioning                                            |
+| Date, number, and list formatting       | `Intl.*`                                                      |
+| URL parsing and query strings           | `URL`, `URLSearchParams`                                      |
+| Cancellable requests                    | `fetch` with `AbortController`                                |
+| Deep copies                             | `structuredClone()`                                           |
 
 Some of these are newer than others. Check support before relying on
 one, as described in the next section.
@@ -98,14 +98,14 @@ APCA reports a lightness contrast (Lc) value that's negative for light
 text on dark backgrounds; compare its absolute value against the
 following thresholds:
 
-| Lc | Use |
-|----|-----|
-| 90 | Preferred for body text |
-| 75 | Minimum for body text (18px/400, 16px/500, 14px/700) |
-| 60 | Minimum for other content text (24px/400, 16px/700) |
-| 45 | Headlines (36px/400, 24px/700) |
-| 30 | Minimum for any other text, and non-text elements |
-| 15 | Minimum for non-semantic elements that must stay visible |
+| Lc  | Use                                                      |
+| --- | -------------------------------------------------------- |
+| 90  | Preferred for body text                                  |
+| 75  | Minimum for body text (18px/400, 16px/500, 14px/700)     |
+| 60  | Minimum for other content text (24px/400, 16px/700)      |
+| 45  | Headlines (36px/400, 24px/700)                           |
+| 30  | Minimum for any other text, and non-text elements        |
+| 15  | Minimum for non-semantic elements that must stay visible |
 
 With fluid type, check the smallest size in each `clamp()` range.
 
@@ -124,13 +124,13 @@ These checks are optional. Run one when it's cheap and the change
 touches markup, styles, or color. If a tool isn't available, say which
 check you skipped instead of installing something to get around it.
 
-| Check | Command | Needs |
-|-------|---------|-------|
-| HTML conformance | `vnu --errors-only page.html` | `vnu` (Homebrew) or `npx vnu-jar`, plus a JDK |
-| CSS conformance | `vnu --css --errors-only style.css` | Same as above |
-| Accessibility rules | `npx @axe-core/cli <url>` | Chrome |
-| Accessibility audit | `npx lighthouse <url> --only-categories=accessibility` | Chrome |
-| APCA contrast | The [APCA calculator], or `apca-w3` in a script | Nothing, or Node |
+| Check               | Command                                                | Needs                                         |
+| ------------------- | ------------------------------------------------------ | --------------------------------------------- |
+| HTML conformance    | `vnu --errors-only page.html`                          | `vnu` (Homebrew) or `npx vnu-jar`, plus a JDK |
+| CSS conformance     | `vnu --css --errors-only style.css`                    | Same as above                                 |
+| Accessibility rules | `npx @axe-core/cli <url>`                              | Chrome                                        |
+| Accessibility audit | `npx lighthouse <url> --only-categories=accessibility` | Chrome                                        |
+| APCA contrast       | The [APCA calculator], or `apca-w3` in a script        | Nothing, or Node                              |
 
 Automated checks catch only a fraction of accessibility problems; a
 clean axe run doesn't mean the page is accessible. For interactive

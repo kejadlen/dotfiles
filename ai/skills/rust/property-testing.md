@@ -61,26 +61,26 @@ Composite generators can feed earlier draws into later ones — for example, onl
 
 ## Available generators
 
-| Generator | Produces | Constraints |
-|-----------|----------|-------------|
-| `integers::<T>()` | Any integer type | `.min_value(n)`, `.max_value(n)` |
-| `floats::<T>()` | f32, f64 | `.allow_nan(bool)`, `.allow_infinity(bool)` |
-| `text()` | String | — |
-| `binary()` | `Vec<u8>` | — |
-| `booleans()` | bool | — |
-| `vecs(gen)` | `Vec<T>` | `.min_size(n)`, `.max_size(n)` |
-| `hashsets(gen)` | `HashSet<T>` | `.min_size(n)`, `.max_size(n)` |
-| `hashmaps(k, v)` | `HashMap<K,V>` | `.min_size(n)`, `.max_size(n)` |
-| `arrays::<N>(gen)` | `[T; N]` | — |
-| `optional(gen)` | `Option<T>` | — |
-| `one_of(gens)` | Union of generators | — |
-| `sampled_from(slice)` | Element from a slice | — |
-| `just(value)` | Constant value | — |
-| `from_regex(pat)` | Strings matching a regex | — |
-| `emails()` | Email addresses | — |
-| `urls()` | URLs | — |
-| `dates()` | Dates | — |
-| `datetimes()` | DateTimes | — |
+| Generator             | Produces                 | Constraints                                 |
+| --------------------- | ------------------------ | ------------------------------------------- |
+| `integers::<T>()`     | Any integer type         | `.min_value(n)`, `.max_value(n)`            |
+| `floats::<T>()`       | f32, f64                 | `.allow_nan(bool)`, `.allow_infinity(bool)` |
+| `text()`              | String                   | —                                           |
+| `binary()`            | `Vec<u8>`                | —                                           |
+| `booleans()`          | bool                     | —                                           |
+| `vecs(gen)`           | `Vec<T>`                 | `.min_size(n)`, `.max_size(n)`              |
+| `hashsets(gen)`       | `HashSet<T>`             | `.min_size(n)`, `.max_size(n)`              |
+| `hashmaps(k, v)`      | `HashMap<K,V>`           | `.min_size(n)`, `.max_size(n)`              |
+| `arrays::<N>(gen)`    | `[T; N]`                 | —                                           |
+| `optional(gen)`       | `Option<T>`              | —                                           |
+| `one_of(gens)`        | Union of generators      | —                                           |
+| `sampled_from(slice)` | Element from a slice     | —                                           |
+| `just(value)`         | Constant value           | —                                           |
+| `from_regex(pat)`     | Strings matching a regex | —                                           |
+| `emails()`            | Email addresses          | —                                           |
+| `urls()`              | URLs                     | —                                           |
+| `dates()`             | Dates                    | —                                           |
+| `datetimes()`         | DateTimes                | —                                           |
 
 ## Patterns
 

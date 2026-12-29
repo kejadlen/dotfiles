@@ -32,9 +32,9 @@ external use.
 **Name the specific cause.** Tell users exactly what went wrong. Vague
 messages frustrate users.
 
-| Vague | Specific |
-|---|---|
-| Bad directory. | Directory '/tmp/out' exists but is not writable. |
+| Vague                    | Specific                                                              |
+| ------------------------ | --------------------------------------------------------------------- |
+| Bad directory.           | Directory '/tmp/out' exists but is not writable.                      |
 | Invalid field 'picture'. | Field 'picture' appears multiple times. Only one instance is allowed. |
 
 **Identify invalid user inputs.** When the user provided bad input, say
@@ -50,9 +50,9 @@ allowed").
 **Show how to fix it.** An error message that names the problem without
 a remedy is a dead end.
 
-| Dead end | Actionable |
-|---|---|
-| Client app no longer supported. | Client app no longer supported. Click **Update app** to install the latest version. |
+| Dead end                          | Actionable                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Client app no longer supported.   | Client app no longer supported. Click **Update app** to install the latest version.                                |
 | Quota 'CPUS' exceeded. Limit: 1.0 | You requested 5 CPUs but the limit in us-central-1 is 1. Request a quota increase or deploy to a different region. |
 
 **Provide multiple solution paths when they exist.** Users have
@@ -88,9 +88,9 @@ structured fields when the environment supports them.
 
 **Be positive.** State what to do, not what the user did wrong.
 
-| Negative | Positive |
-|---|---|
-| You didn't enter a name. | Enter a name. |
+| Negative                            | Positive                                  |
+| ----------------------------------- | ----------------------------------------- |
+| You didn't enter a name.            | Enter a name.                             |
 | You entered an invalid postal code. | Enter a valid postal code, such as 90210. |
 
 **Do not over-apologize.** Skip "sorry" and "please." Focus on the
@@ -103,6 +103,6 @@ purpose.
 
 **Do not blame the user.** Focus on what happened, not who caused it.
 
-| Blaming | Neutral |
-|---|---|
+| Blaming                                 | Neutral                           |
+| --------------------------------------- | --------------------------------- |
 | You specified a printer that's offline. | The specified printer is offline. |

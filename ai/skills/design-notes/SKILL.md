@@ -25,13 +25,13 @@ Reviewing AI-generated code feels more exhausting than reviewing a colleague's w
 
 Walk through progressive levels of design before writing code. Each level surfaces a category of decisions that would otherwise be buried in the implementation.
 
-| Level | Focus | Question it answers |
-|-------|-------|-------------------|
-| Capabilities | What the system needs to do | Are we building the same thing? |
-| Components | Building blocks — services, modules, abstractions | Do the boundaries make sense? |
-| Interactions | How components communicate — data flow, APIs, events | Does the integration fit? |
-| Contracts | Interfaces, function signatures, types, schemas | Do the shapes match? |
-| Implementation | Now write the code | — |
+| Level          | Focus                                                | Question it answers             |
+| -------------- | ---------------------------------------------------- | ------------------------------- |
+| Capabilities   | What the system needs to do                          | Are we building the same thing? |
+| Components     | Building blocks — services, modules, abstractions    | Do the boundaries make sense?   |
+| Interactions   | How components communicate — data flow, APIs, events | Does the integration fit?       |
+| Contracts      | Interfaces, function signatures, types, schemas      | Do the shapes match?            |
+| Implementation | Now write the code                                   | —                               |
 
 Present each level separately. Wait for approval before moving to the next. This is cognitive load management — one category of decision at a time, not all of them at once.
 
@@ -39,12 +39,12 @@ Present each level separately. Wait for approval before moving to the next. This
 
 Not every task needs all five levels. Scale to the work:
 
-| Task complexity | Start at | Example |
-|----------------|----------|---------|
-| Simple utility | Contracts | Date formatter, string helper |
-| Single component | Components | Validation service, API endpoint |
-| Multi-component feature | Capabilities | Notification system, payment integration |
-| New system integration | Capabilities + deep Interactions | Third-party API, event-driven pipeline |
+| Task complexity         | Start at                         | Example                                  |
+| ----------------------- | -------------------------------- | ---------------------------------------- |
+| Simple utility          | Contracts                        | Date formatter, string helper            |
+| Single component        | Components                       | Validation service, API endpoint         |
+| Multi-component feature | Capabilities                     | Notification system, payment integration |
+| New system integration  | Capabilities + deep Interactions | Third-party API, event-driven pipeline   |
 
 ## Why this pays off
 

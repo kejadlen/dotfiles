@@ -13,18 +13,18 @@ principles that apply everywhere.
 
 ## When to read which reference
 
-| Task | Read |
-|------|------|
-| Writing or reviewing Rust code | `style.md` |
-| Defining, wrapping, or reviewing errors | `errors.md` |
-| Scaffolding a new project | `scaffolding.md` + `binary.md` (CLI) or `server.md` (server) |
-| Setting up a Dockerfile for a server | `dockerfile.md` |
-| Debugging coverage gaps | `coverage.md` |
-| Adding property tests | `property-testing.md` |
-| Adding mutation testing | `mutation-testing.md` |
-| Wiring `<NAME>_VERSION` into a binary | `versioning.md` |
-| Releasing a CLI binary | `binary.md` (release section) |
-| Deploying a server | `server.md` (deploy section) + `dockerfile.md` |
+| Task                                    | Read                                                         |
+| --------------------------------------- | ------------------------------------------------------------ |
+| Writing or reviewing Rust code          | `style.md`                                                   |
+| Defining, wrapping, or reviewing errors | `errors.md`                                                  |
+| Scaffolding a new project               | `scaffolding.md` + `binary.md` (CLI) or `server.md` (server) |
+| Setting up a Dockerfile for a server    | `dockerfile.md`                                              |
+| Debugging coverage gaps                 | `coverage.md`                                                |
+| Adding property tests                   | `property-testing.md`                                        |
+| Adding mutation testing                 | `mutation-testing.md`                                        |
+| Wiring `<NAME>_VERSION` into a binary   | `versioning.md`                                              |
+| Releasing a CLI binary                  | `binary.md` (release section)                                |
+| Deploying a server                      | `server.md` (deploy section) + `dockerfile.md`               |
 
 ## Cross-cutting principles
 

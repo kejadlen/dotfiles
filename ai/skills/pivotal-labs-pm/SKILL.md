@@ -22,13 +22,13 @@ Every story must answer:
 
 Prefer smaller stories. The goal is the smallest change that delivers meaningful value on its own.
 
-| Signal | Action |
-|---|---|
-| Multiple "and"s in acceptance criteria | Split into independent stories |
-| Can't explain who benefits | Not a story yet -- clarify or discard |
-| Can't explain why now | Move to icebox |
-| Too much uncertainty to define done | Spike first (timeboxed investigation) |
-| Acceptance criteria could each ship alone | Each criterion is its own story |
+| Signal                                    | Action                                |
+| ----------------------------------------- | ------------------------------------- |
+| Multiple "and"s in acceptance criteria    | Split into independent stories        |
+| Can't explain who benefits                | Not a story yet -- clarify or discard |
+| Can't explain why now                     | Move to icebox                        |
+| Too much uncertainty to define done       | Spike first (timeboxed investigation) |
+| Acceptance criteria could each ship alone | Each criterion is its own story       |
 
 ## The Backlog
 

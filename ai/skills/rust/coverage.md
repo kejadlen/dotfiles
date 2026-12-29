@@ -20,22 +20,22 @@ cargo install cargo-llvm-cov          # convenience wrapper
 
 ## Quick reference
 
-| Goal | Command |
-|------|---------|
-| Run tests + summary | `cargo llvm-cov` |
-| Workspace coverage | `cargo llvm-cov --workspace` |
-| Fail if below threshold | `cargo llvm-cov --fail-under-lines 100` |
-| Text report (per-line) | `cargo llvm-cov --text` |
-| HTML report | `cargo llvm-cov --html --open` |
-| JSON export | `cargo llvm-cov --json` |
-| LCOV export | `cargo llvm-cov --lcov --output-path lcov.info` |
-| Include only specific test | `cargo llvm-cov --test cli` |
-| Branch coverage (unstable) | `cargo llvm-cov --branch` |
-| MC/DC coverage (unstable) | `cargo llvm-cov --mcdc` |
-| Skip report, just instrument | `cargo llvm-cov --no-report` |
-| Report from prior run | `cargo llvm-cov report --html` |
-| Clean coverage artifacts | `cargo llvm-cov clean` |
-| Show env vars it sets | `cargo llvm-cov show-env` |
+| Goal                         | Command                                         |
+| ---------------------------- | ----------------------------------------------- |
+| Run tests + summary          | `cargo llvm-cov`                                |
+| Workspace coverage           | `cargo llvm-cov --workspace`                    |
+| Fail if below threshold      | `cargo llvm-cov --fail-under-lines 100`         |
+| Text report (per-line)       | `cargo llvm-cov --text`                         |
+| HTML report                  | `cargo llvm-cov --html --open`                  |
+| JSON export                  | `cargo llvm-cov --json`                         |
+| LCOV export                  | `cargo llvm-cov --lcov --output-path lcov.info` |
+| Include only specific test   | `cargo llvm-cov --test cli`                     |
+| Branch coverage (unstable)   | `cargo llvm-cov --branch`                       |
+| MC/DC coverage (unstable)    | `cargo llvm-cov --mcdc`                         |
+| Skip report, just instrument | `cargo llvm-cov --no-report`                    |
+| Report from prior run        | `cargo llvm-cov report --html`                  |
+| Clean coverage artifacts     | `cargo llvm-cov clean`                          |
+| Show env vars it sets        | `cargo llvm-cov show-env`                       |
 
 ## Filtering
 
@@ -129,17 +129,17 @@ The report lands in `target/debug/coverage/index.html`.
 
 ### Output Types
 
-| `-t` value | Description |
-|------------|-------------|
-| `lcov` (default) | lcov INFO format — upload to Codecov, feed to `genhtml` |
-| `html` | Self-contained HTML report with coverage badges |
-| `cobertura` | Cobertura XML — GitLab CI integration, IDE support |
-| `cobertura-pretty` | Pretty-printed Cobertura XML |
-| `coveralls` | Coveralls JSON format |
-| `coveralls+` | Coveralls with function-level information |
-| `covdir` | Recursive JSON format |
-| `files` | List of covered/uncovered source files |
-| `markdown` | Human-readable markdown |
+| `-t` value         | Description                                             |
+| ------------------ | ------------------------------------------------------- |
+| `lcov` (default)   | lcov INFO format — upload to Codecov, feed to `genhtml` |
+| `html`             | Self-contained HTML report with coverage badges         |
+| `cobertura`        | Cobertura XML — GitLab CI integration, IDE support      |
+| `cobertura-pretty` | Pretty-printed Cobertura XML                            |
+| `coveralls`        | Coveralls JSON format                                   |
+| `coveralls+`       | Coveralls with function-level information               |
+| `covdir`           | Recursive JSON format                                   |
+| `files`            | List of covered/uncovered source files                  |
+| `markdown`         | Human-readable markdown                                 |
 
 Multiple output types at once:
 
@@ -177,16 +177,16 @@ grcov . --binary-path ./target/debug/ -s . -t lcov \
 
 ### When to Use grcov vs cargo-llvm-cov
 
-| Scenario | Prefer |
-|----------|--------|
-| Quick local coverage check | `cargo-llvm-cov` — single command, no env vars |
-| Fail CI on threshold | `cargo-llvm-cov` — `--fail-under-lines` built in |
-| GitLab CI with Cobertura | `grcov` — native Cobertura output |
-| Coveralls integration | `grcov` — native Coveralls format |
-| Multiple output formats at once | `grcov` — `--output-types html,cobertura` |
-| Coverage badges for GitHub Pages | `grcov` — generates badges + `coverage.json` |
-| Mixed language project (Rust + C) | `grcov` — handles `.gcda` + `.profraw` together |
-| Doctests coverage | `cargo-llvm-cov` — `--doctests` flag (nightly) |
+| Scenario                          | Prefer                                           |
+| --------------------------------- | ------------------------------------------------ |
+| Quick local coverage check        | `cargo-llvm-cov` — single command, no env vars   |
+| Fail CI on threshold              | `cargo-llvm-cov` — `--fail-under-lines` built in |
+| GitLab CI with Cobertura          | `grcov` — native Cobertura output                |
+| Coveralls integration             | `grcov` — native Coveralls format                |
+| Multiple output formats at once   | `grcov` — `--output-types html,cobertura`        |
+| Coverage badges for GitHub Pages  | `grcov` — generates badges + `coverage.json`     |
+| Mixed language project (Rust + C) | `grcov` — handles `.gcda` + `.profraw` together  |
+| Doctests coverage                 | `cargo-llvm-cov` — `--doctests` flag (nightly)   |
 
 ## Why not cargo-tarpaulin
 

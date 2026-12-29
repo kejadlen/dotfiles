@@ -8,8 +8,8 @@ user-invocable: false
 
 A change description should explain *why* a decision was made, not *what* the code does. The diff already shows what. Your explanation adds reasoning the code alone cannot convey.
 
-| ❌ WHAT Focus | ✅ WHY Focus |
-|---|---|
+| ❌ WHAT Focus                  | ✅ WHY Focus                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------- |
 | "Fixed cache expiration check" | "TTL (seconds) and timestamp (milliseconds) were compared directly, expiring entries early" |
 
 Not for describing how code works — that is separate from why it changed.
@@ -86,11 +86,11 @@ title alone was the right message.
 
 ## Rationalizations to Resist
 
-| Excuse | Counter |
-|--------|---------|
+| Excuse                                         | Counter                                                       |
+| ---------------------------------------------- | ------------------------------------------------------------- |
 | "This change deserves more context than usual" | The reader has the diff. One sentence of what they can't see. |
-| "A body makes it look thorough" | Length is not thoroughness. Padding hides the real reason. |
-| "I'll add a bullet list to organize it" | A commit body with structure is too long. Cut instead. |
+| "A body makes it look thorough"                | Length is not thoroughness. Padding hides the real reason.    |
+| "I'll add a bullet list to organize it"        | A commit body with structure is too long. Cut instead.        |
 
 ## Git Trailers
 

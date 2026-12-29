@@ -273,16 +273,16 @@ Extend `fileMatch` in `renovate.json`:
 
 ## Quick reference
 
-| What | How |
-|---|---|
-| Set step output | `echo "key=value" >> "$GITHUB_OUTPUT"` |
-| Set env for later steps | `echo "KEY=value" >> "$GITHUB_ENV"` |
-| Conditional job | `if: github.ref == 'refs/heads/main'` |
-| Conditional step | `if: github.event.action != 'closed'` |
-| Job dependency | `needs: [test, lint]` |
-| Job output | `outputs: { version: ${{ steps.x.outputs.version }} }` |
-| Consume job output | `${{ needs.build.outputs.version }}` |
-| Cancel previous runs | `cancel-in-progress: true` in `concurrency:` |
-| Required permissions | `permissions:` block per job |
-| GitHub CLI in a step | `env: { GH_TOKEN: ${{ github.token }} }` |
-| Gitea CLI in a step | `env: { TEA_TOKEN: ${{ secrets.TEA_TOKEN }} }` |
+| What                    | How                                                    |
+| ----------------------- | ------------------------------------------------------ |
+| Set step output         | `echo "key=value" >> "$GITHUB_OUTPUT"`                 |
+| Set env for later steps | `echo "KEY=value" >> "$GITHUB_ENV"`                    |
+| Conditional job         | `if: github.ref == 'refs/heads/main'`                  |
+| Conditional step        | `if: github.event.action != 'closed'`                  |
+| Job dependency          | `needs: [test, lint]`                                  |
+| Job output              | `outputs: { version: ${{ steps.x.outputs.version }} }` |
+| Consume job output      | `${{ needs.build.outputs.version }}`                   |
+| Cancel previous runs    | `cancel-in-progress: true` in `concurrency:`           |
+| Required permissions    | `permissions:` block per job                           |
+| GitHub CLI in a step    | `env: { GH_TOKEN: ${{ github.token }} }`               |
+| Gitea CLI in a step     | `env: { TEA_TOKEN: ${{ secrets.TEA_TOKEN }} }`         |

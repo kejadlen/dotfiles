@@ -75,15 +75,15 @@ can only mean the read failed.
 A `map_err` earns its place only when it picks the variant or adds
 context. Remove any that does neither:
 
-| Smell | Fix |
-|---|---|
-| `.map_err(\|e\| X(e.to_string()))` | Keep the typed source: `X { source: e, .. }`. Stringifying cuts the chain and drops any `Diagnostic`. |
-| `.map_err(\|_\| X)` | Keep the source. For `Option`, use `.ok_or(X)` / `.ok_or_else(\|\| ..)`. Lint: `clippy::map_err_ignore`. |
-| `.map_err(Into::into)` or `.map_err(X::from)` | Plain `?`, which already calls `From`. |
-| `.map_err(\|e\| { tracing::error!(..); e })` | Log where the error is handled, not everywhere it passes through. |
-| `.map_err(\|e\| X(e))` | `.map_err(X)`. A tuple-variant constructor is a function. |
-| A `map_err` on every line of a function, all adding the same `path` | Wrap once (below). |
-| Wrapping a `fs_err` call only to attach the path | Drop it. `fs-err` already names the path and operation. |
+| Smell                                                               | Fix                                                                                                      |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `.map_err(\|e\| X(e.to_string()))`                                  | Keep the typed source: `X { source: e, .. }`. Stringifying cuts the chain and drops any `Diagnostic`.    |
+| `.map_err(\|_\| X)`                                                 | Keep the source. For `Option`, use `.ok_or(X)` / `.ok_or_else(\|\| ..)`. Lint: `clippy::map_err_ignore`. |
+| `.map_err(Into::into)` or `.map_err(X::from)`                       | Plain `?`, which already calls `From`.                                                                   |
+| `.map_err(\|e\| { tracing::error!(..); e })`                        | Log where the error is handled, not everywhere it passes through.                                        |
+| `.map_err(\|e\| X(e))`                                              | `.map_err(X)`. A tuple-variant constructor is a function.                                                |
+| A `map_err` on every line of a function, all adding the same `path` | Wrap once (below).                                                                                       |
+| Wrapping a `fs_err` call only to attach the path                    | Drop it. `fs-err` already names the path and operation.                                                  |
 
 When several steps share the same context, wrap once at the boundary
 instead of at each step. Let the inner steps use `?` with `#[from]` on

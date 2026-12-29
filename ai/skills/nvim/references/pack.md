@@ -21,23 +21,23 @@ From the repo root, `rake nvim:update`, `rake nvim:restore` (to the lockfile), a
 
 `:packupdate` and `:packdel` are new in Neovim 0.13 and wrap `vim.pack.update()` and `vim.pack.del()`.
 
-| Operation | Command |
-|---|---|
-| Add plugin (string shorthand) | `vim.pack.add({"https://github.com/user/plugin.git"})` |
-| Add with version | `vim.pack.add({{src = "https://…", version = "v1.0.0"}})` |
-| Add with semver range | `vim.pack.add({{src = "https://…", version = vim.version.range("1.0")}})` |
-| Add following a branch | `vim.pack.add({{src = "https://…", version = "main"}})` |
-| Custom name | `vim.pack.add({{src = "https://…", name = "my-name"}})` |
-| Update all plugins | `:packupdate` |
-| Update specific plugin | `:packupdate plugin-name` |
-| Update without confirming | `:packupdate!` |
-| Offline browse (explore installed) | `:packupdate ++offline` |
-| Sync to lockfile | `:packupdate ++lockfile` |
-| Delete an inactive plugin | `:packdel plugin-name` |
-| Delete every inactive plugin | `:packdel ++all` |
-| Delete an active plugin | `:packdel! plugin-name` |
-| List all plugin info | `:lua vim.print(vim.pack.get())` |
-| List inactive plugins | `:lua vim.print(vim.iter(vim.pack.get()):filter(function(x) return not x.active end):map(function(x) return x.spec.name end):totable())` |
+| Operation                          | Command                                                                                                                                  |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Add plugin (string shorthand)      | `vim.pack.add({"https://github.com/user/plugin.git"})`                                                                                   |
+| Add with version                   | `vim.pack.add({{src = "https://…", version = "v1.0.0"}})`                                                                                |
+| Add with semver range              | `vim.pack.add({{src = "https://…", version = vim.version.range("1.0")}})`                                                                |
+| Add following a branch             | `vim.pack.add({{src = "https://…", version = "main"}})`                                                                                  |
+| Custom name                        | `vim.pack.add({{src = "https://…", name = "my-name"}})`                                                                                  |
+| Update all plugins                 | `:packupdate`                                                                                                                            |
+| Update specific plugin             | `:packupdate plugin-name`                                                                                                                |
+| Update without confirming          | `:packupdate!`                                                                                                                           |
+| Offline browse (explore installed) | `:packupdate ++offline`                                                                                                                  |
+| Sync to lockfile                   | `:packupdate ++lockfile`                                                                                                                 |
+| Delete an inactive plugin          | `:packdel plugin-name`                                                                                                                   |
+| Delete every inactive plugin       | `:packdel ++all`                                                                                                                         |
+| Delete an active plugin            | `:packdel! plugin-name`                                                                                                                  |
+| List all plugin info               | `:lua vim.print(vim.pack.get())`                                                                                                         |
+| List inactive plugins              | `:lua vim.print(vim.iter(vim.pack.get()):filter(function(x) return not x.active end):map(function(x) return x.spec.name end):totable())` |
 
 In the confirmation buffer, `]]` and `[[` jump between plugins, `K` shows details for the change under the cursor, `gx` opens its link, and `gra` offers per-plugin actions (update, skip, delete). Lines starting with `>` will be applied and lines starting with `<` reverted. Applied updates are logged to `nvim-pack.log` under `stdpath("state")/logs`.
 
@@ -109,10 +109,10 @@ the plugin. The usual cause is a stale Hotpot cache that still has the old
 
 ## Common Mistakes
 
-| Mistake | Fix |
-|---|---|
-| Plugin not loading after add | Ensure `add()` is called and Hotpot is synced; if needed during init.lua, plugin loads via `:packadd` semantics. Check `:scriptnames`. |
-| Hook not firing on install | Register `PackChanged` autocmd **before** the `vim.pack.add()` call |
-| Lockfile conflicts after update | Discard with `:quit` in confirmation buffer, restore lockfile from VCS |
-| Version mismatch on disk | Run `:packupdate plugin-name` to sync disk to declared version |
-| `add()` called twice for same plugin | Second call is a no-op; only first registration counts per session |
+| Mistake                              | Fix                                                                                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Plugin not loading after add         | Ensure `add()` is called and Hotpot is synced; if needed during init.lua, plugin loads via `:packadd` semantics. Check `:scriptnames`. |
+| Hook not firing on install           | Register `PackChanged` autocmd **before** the `vim.pack.add()` call                                                                    |
+| Lockfile conflicts after update      | Discard with `:quit` in confirmation buffer, restore lockfile from VCS                                                                 |
+| Version mismatch on disk             | Run `:packupdate plugin-name` to sync disk to declared version                                                                         |
+| `add()` called twice for same plugin | Second call is a no-op; only first registration counts per session                                                                     |

@@ -54,12 +54,12 @@ the Fediverse) is the worked example. Sections: assumptions stated
 upfront, then assets, then actors (attackers and protected parties,
 each given a role name), then risks. Each risk gets a status:
 
-| Status | Meaning |
-|---|---|
-| Prevented by design | The attack cannot happen |
-| Mitigated | The attack fails unless an assumption breaks |
-| Addressable | Mitigation is possible but takes effort |
-| Open | Accepted risk; the attack will succeed |
+| Status              | Meaning                                      |
+| ------------------- | -------------------------------------------- |
+| Prevented by design | The attack cannot happen                     |
+| Mitigated           | The attack fails unless an assumption breaks |
+| Addressable         | Mitigation is possible but takes effort      |
+| Open                | Accepted risk; the attack will succeed       |
 
 The anti-pattern is a flat list of attack types with no assumptions, no
 asset inventory, no relationships, and stale coverage (Matrix's threat

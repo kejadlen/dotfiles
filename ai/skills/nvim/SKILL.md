@@ -10,14 +10,14 @@ description: Use when editing, testing, or debugging the Neovim config in .confi
 `~/.config/nvim` is this repo's `.config/nvim`, reached through the
 `~/.config` symlink. It targets Neovim nightly (0.13 as of December 2026).
 
-| Path | Role |
-|---|---|
-| `init.lua` | Hand-written bootstrap: installs [Hotpot][hotpot] with `vim.pack.add`, then `require`s it and the `init` module |
-| `fnl/init.fnl` | The main config, which passes `fnl/plugins.fnl` to `vim.pack.add` |
-| `fnl/plugins.fnl` | The `vim.pack` spec list for every plugin but Hotpot |
-| `fnl/*.fnl` | Modules such as `lsp`, `treesitter`, and `fzf`; `fnl/alphabaster/` is the colorscheme |
-| `ftplugin/fennel.fnl` | Fennel in a runtime directory, compiled like any module |
-| `nvim-pack-lock.json` | The vim.pack lockfile, committed |
+| Path                  | Role                                                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `init.lua`            | Hand-written bootstrap: installs [Hotpot][hotpot] with `vim.pack.add`, then `require`s it and the `init` module |
+| `fnl/init.fnl`        | The main config, which passes `fnl/plugins.fnl` to `vim.pack.add`                                               |
+| `fnl/plugins.fnl`     | The `vim.pack` spec list for every plugin but Hotpot                                                            |
+| `fnl/*.fnl`           | Modules such as `lsp`, `treesitter`, and `fzf`; `fnl/alphabaster/` is the colorscheme                           |
+| `ftplugin/fennel.fnl` | Fennel in a runtime directory, compiled like any module                                                         |
+| `nvim-pack-lock.json` | The vim.pack lockfile, committed                                                                                |
 
 For plugin work (adding, updating, removing, pinning, hooks), read
 [references/pack.md](references/pack.md).

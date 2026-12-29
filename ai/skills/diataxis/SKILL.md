@@ -15,10 +15,10 @@ Documentation serves four distinct user needs. Each demands its own mode of writ
 
 Before writing, classify your content along two axes:
 
-|  | Acquisition (learning) | Application (working) |
-|---|---|---|
-| Action (doing) | **Tutorial** | **How-to guide** |
-| Cognition (thinking) | **Explanation** | **Reference** |
+|                      | Acquisition (learning) | Application (working) |
+| -------------------- | ---------------------- | --------------------- |
+| Action (doing)       | **Tutorial**           | **How-to guide**      |
+| Cognition (thinking) | **Explanation**        | **Reference**         |
 
 Ask two questions:
 1. Does this inform *action* or *cognition*?
@@ -129,14 +129,14 @@ Check coverage across all four quadrants. Most projects over-invest in reference
 
 ## Common Mistakes
 
-| Mistake | Symptom | Fix |
-|---|---|---|
-| Tutorial teaches theory | Long explanatory paragraphs interrupt hands-on steps | Move theory to explanation; link to it |
-| How-to guide teaches basics | Assumes reader has never used the tool | Assume competence; link to tutorial for beginners |
-| Reference includes opinions | "We recommend..." in API docs | Strip opinion; move recommendations to explanation or how-to |
-| Explanation has no boundaries | Sprawling page covering everything | Bound by topic; split into focused pages |
-| One page serves all needs | "Getting Started" that's tutorial + reference + how-to | Split into separate pages by mode |
-| Empty structure imposed | Four sections created with no content | Let structure emerge from content; don't create empty shells |
+| Mistake                       | Symptom                                                | Fix                                                          |
+| ----------------------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| Tutorial teaches theory       | Long explanatory paragraphs interrupt hands-on steps   | Move theory to explanation; link to it                       |
+| How-to guide teaches basics   | Assumes reader has never used the tool                 | Assume competence; link to tutorial for beginners            |
+| Reference includes opinions   | "We recommend..." in API docs                          | Strip opinion; move recommendations to explanation or how-to |
+| Explanation has no boundaries | Sprawling page covering everything                     | Bound by topic; split into focused pages                     |
+| One page serves all needs     | "Getting Started" that's tutorial + reference + how-to | Split into separate pages by mode                            |
+| Empty structure imposed       | Four sections created with no content                  | Let structure emerge from content; don't create empty shells |
 
 ## Limits
 

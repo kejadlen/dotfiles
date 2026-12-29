@@ -13,17 +13,17 @@ Supplementary notes on writing effective skills, accumulated from experience and
 
 When deciding what skill to build, these categories help identify gaps:
 
-| Category | What it does |
-|---|---|
-| Library/API reference | How to use an internal library, CLI, or SDK — edge cases, footguns, snippets |
-| Product verification | How to test that code works — often paired with playwright, tmux, etc. |
-| Data fetching | Connect to data/monitoring stacks — credentials, dashboard IDs, common queries |
-| Business process | Automate repetitive workflows into one command |
-| Code scaffolding | Generate framework boilerplate for your codebase |
-| Code quality/review | Enforce org code quality — can run via hooks or CI |
-| CI/CD & deployment | Fetch, push, deploy code — may reference other skills |
-| Runbooks | Symptom → investigation → structured report |
-| Infrastructure ops | Routine maintenance with guardrails for destructive actions |
+| Category              | What it does                                                                   |
+| --------------------- | ------------------------------------------------------------------------------ |
+| Library/API reference | How to use an internal library, CLI, or SDK — edge cases, footguns, snippets   |
+| Product verification  | How to test that code works — often paired with playwright, tmux, etc.         |
+| Data fetching         | Connect to data/monitoring stacks — credentials, dashboard IDs, common queries |
+| Business process      | Automate repetitive workflows into one command                                 |
+| Code scaffolding      | Generate framework boilerplate for your codebase                               |
+| Code quality/review   | Enforce org code quality — can run via hooks or CI                             |
+| CI/CD & deployment    | Fetch, push, deploy code — may reference other skills                          |
+| Runbooks              | Symptom → investigation → structured report                                    |
+| Infrastructure ops    | Routine maintenance with guardrails for destructive actions                    |
 
 ## Memory and Stored Data
 

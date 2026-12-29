@@ -61,14 +61,14 @@ The test: would a teammate reading this six months from now learn something they
 
 ## Milestones worth documenting
 
-| Milestone | Where it usually belongs | Content |
-|-----------|--------------------------|---------|
-| Why this change, not another | Commit message | The problem, the chosen approach, the rejected alternative |
-| Choice between approaches | Task comment or commit | What was decided, what was rejected, why |
-| Blocker or scope change | Task comment | What happened, how the approach adjusted |
-| Non-obvious implementation | Code comment | The constraint or tradeoff that explains the code |
-| Architectural pattern | Documentation | The pattern, when to use it, why it was chosen |
-| Summary of a body of work | Task comment | Synthesis of decisions, scope adjustments, PR links |
+| Milestone                    | Where it usually belongs | Content                                                    |
+| ---------------------------- | ------------------------ | ---------------------------------------------------------- |
+| Why this change, not another | Commit message           | The problem, the chosen approach, the rejected alternative |
+| Choice between approaches    | Task comment or commit   | What was decided, what was rejected, why                   |
+| Blocker or scope change      | Task comment             | What happened, how the approach adjusted                   |
+| Non-obvious implementation   | Code comment             | The constraint or tradeoff that explains the code          |
+| Architectural pattern        | Documentation            | The pattern, when to use it, why it was chosen             |
+| Summary of a body of work    | Task comment             | Synthesis of decisions, scope adjustments, PR links        |
 
 ## Workflow for task comments
 

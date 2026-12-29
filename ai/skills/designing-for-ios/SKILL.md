@@ -33,9 +33,9 @@ Respect safe areas -- they avoid Dynamic Island, home indicator, sensor housing,
 
 ### Size Classes
 
-| Orientation | Width | Height |
-|---|---|---|
-| Portrait | Compact | Regular |
+| Orientation          | Width   | Height  |
+| -------------------- | ------- | ------- |
+| Portrait             | Compact | Regular |
 | Landscape (standard) | Compact | Compact |
 | Landscape (Plus/Max) | Regular | Compact |
 
@@ -43,13 +43,13 @@ Design layouts that adapt to size class changes. Use SwiftUI or Auto Layout.
 
 ### Device Dimensions (Common)
 
-| Model Group | Points (portrait) | Scale |
-|---|---|---|
-| iPhone 16/17 Pro Max | 440x956 | @3x |
-| iPhone 16/17 Pro, 17 | 402x874 | @3x |
-| iPhone 16 Plus, 15 Plus | 430x932 | @3x |
-| iPhone 16, 15 | 393x852 | @3x |
-| iPhone 16e, 14 | 390x844 | @3x |
+| Model Group             | Points (portrait) | Scale |
+| ----------------------- | ----------------- | ----- |
+| iPhone 16/17 Pro Max    | 440x956           | @3x   |
+| iPhone 16/17 Pro, 17    | 402x874           | @3x   |
+| iPhone 16 Plus, 15 Plus | 430x932           | @3x   |
+| iPhone 16, 15           | 393x852           | @3x   |
+| iPhone 16e, 14          | 390x844           | @3x   |
 
 ## Toolbars (Navigation)
 
@@ -57,10 +57,10 @@ As of iOS 26 / Liquid Glass, navigation bars are consolidated into **toolbars**.
 
 ### Structure
 
-| Position | Content |
-|---|---|
-| Leading edge | Back button, view title, document menu |
-| Center area | Common actions (customizable on iPad) |
+| Position      | Content                                                    |
+| ------------- | ---------------------------------------------------------- |
+| Leading edge  | Back button, view title, document menu                     |
+| Center area   | Common actions (customizable on iPad)                      |
 | Trailing edge | Key actions, search, More menu, primary action (Done/Save) |
 
 ### iOS-Specific
@@ -86,25 +86,25 @@ Use tab bars for top-level navigation between app areas. Toolbars act on content
 
 ### Default and Minimum Sizes
 
-| Context | Default | Minimum |
-|---|---|---|
-| iOS/iPadOS | 17 pt | 11 pt |
+| Context    | Default | Minimum |
+| ---------- | ------- | ------- |
+| iOS/iPadOS | 17 pt   | 11 pt   |
 
 ### Key Text Styles (Large / Default Size)
 
-| Style | Weight | Size | Leading |
-|---|---|---|---|
-| Large Title | Regular | 34 pt | 41 pt |
-| Title 1 | Regular | 28 pt | 34 pt |
-| Title 2 | Regular | 22 pt | 28 pt |
-| Title 3 | Regular | 20 pt | 25 pt |
-| Headline | Semibold | 17 pt | 22 pt |
-| Body | Regular | 17 pt | 22 pt |
-| Callout | Regular | 16 pt | 21 pt |
-| Subhead | Regular | 15 pt | 20 pt |
-| Footnote | Regular | 13 pt | 18 pt |
-| Caption 1 | Regular | 12 pt | 16 pt |
-| Caption 2 | Regular | 11 pt | 13 pt |
+| Style       | Weight   | Size  | Leading |
+| ----------- | -------- | ----- | ------- |
+| Large Title | Regular  | 34 pt | 41 pt   |
+| Title 1     | Regular  | 28 pt | 34 pt   |
+| Title 2     | Regular  | 22 pt | 28 pt   |
+| Title 3     | Regular  | 20 pt | 25 pt   |
+| Headline    | Semibold | 17 pt | 22 pt   |
+| Body        | Regular  | 17 pt | 22 pt   |
+| Callout     | Regular  | 16 pt | 21 pt   |
+| Subhead     | Regular  | 15 pt | 20 pt   |
+| Footnote    | Regular  | 13 pt | 18 pt   |
+| Caption 1   | Regular  | 12 pt | 16 pt   |
+| Caption 2   | Regular  | 11 pt | 13 pt   |
 
 ### Dynamic Type
 
@@ -125,23 +125,23 @@ Use tab bars for top-level navigation between app areas. Toolbars act on content
 
 ### Standard Gestures
 
-| Gesture | Action |
-|---|---|
-| Tap | Activate control, select item |
-| Swipe | Reveal actions, dismiss views, scroll |
-| Drag | Move an element |
+| Gesture        | Action                                     |
+| -------------- | ------------------------------------------ |
+| Tap            | Activate control, select item              |
+| Swipe          | Reveal actions, dismiss views, scroll      |
+| Drag           | Move an element                            |
 | Touch and hold | Reveal context menu or additional controls |
-| Double tap | Zoom in/out |
-| Pinch | Zoom |
-| Rotate | Rotate selected item |
+| Double tap     | Zoom in/out                                |
+| Pinch          | Zoom                                       |
+| Rotate         | Rotate selected item                       |
 
 ### iOS-Specific
 
-| Gesture | Action |
-|---|---|
-| Three-finger swipe left/right | Undo / Redo |
-| Three-finger pinch in/out | Copy / Paste |
-| Shake | Undo / Redo |
+| Gesture                       | Action       |
+| ----------------------------- | ------------ |
+| Three-finger swipe left/right | Undo / Redo  |
+| Three-finger pinch in/out     | Copy / Paste |
+| Shake                         | Undo / Redo  |
 
 ### Best Practices
 
@@ -180,13 +180,13 @@ Support these where relevant:
 
 ## Common Mistakes
 
-| Mistake | Fix |
-|---|---|
-| Text labels for Back button | Use standard circle chevron symbol |
-| Bordered SF Symbols in toolbars | Use unbounded symbols; system provides hover/selection states |
-| Custom toolbar backgrounds | Let Liquid Glass and scroll edge effects handle layering |
-| Ignoring Dynamic Type | Use text styles; test at AX5 accessibility size |
-| Controls only at top of screen | Place frequent actions at middle/bottom for reachability |
-| Full-width buttons | Inset from edges; match screen curvature |
-| Mixing too many toolbar item groups | Maximum 3 groups; keep it clean |
-| Separate text and symbol buttons in same group | Insert fixed space between text-labeled and symbol buttons |
+| Mistake                                        | Fix                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------- |
+| Text labels for Back button                    | Use standard circle chevron symbol                            |
+| Bordered SF Symbols in toolbars                | Use unbounded symbols; system provides hover/selection states |
+| Custom toolbar backgrounds                     | Let Liquid Glass and scroll edge effects handle layering      |
+| Ignoring Dynamic Type                          | Use text styles; test at AX5 accessibility size               |
+| Controls only at top of screen                 | Place frequent actions at middle/bottom for reachability      |
+| Full-width buttons                             | Inset from edges; match screen curvature                      |
+| Mixing too many toolbar item groups            | Maximum 3 groups; keep it clean                               |
+| Separate text and symbol buttons in same group | Insert fixed space between text-labeled and symbol buttons    |

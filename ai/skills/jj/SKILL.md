@@ -43,11 +43,11 @@ There is no staging area, and tracking covers removals — `rm`, moves, and
 renames are snapshotted into `@` on the next jj command. No `git rm`, no
 `git add -A`; delete the file and commit.
 
-| Command | Sets message? | Moves `@`? | Use for |
-|---|---|---|---|
-| `jj describe [-m]` | yes, on target (default `@`) | no | name or rewrite a commit's message in place |
-| `jj new <rev>` | no | yes, to a new empty commit | start fresh work on top of `<rev>` |
-| `jj commit -m` | yes, on `@` | yes, to a new empty commit | finish `@` and move on — `describe @` + `new` in one step |
+| Command            | Sets message?                | Moves `@`?                 | Use for                                                   |
+| ------------------ | ---------------------------- | -------------------------- | --------------------------------------------------------- |
+| `jj describe [-m]` | yes, on target (default `@`) | no                         | name or rewrite a commit's message in place               |
+| `jj new <rev>`     | no                           | yes, to a new empty commit | start fresh work on top of `<rev>`                        |
+| `jj commit -m`     | yes, on `@`                  | yes, to a new empty commit | finish `@` and move on — `describe @` + `new` in one step |
 
 ### Splitting a commit
 
@@ -89,13 +89,13 @@ requirements.
 Which commits move is set by exactly one of `-b`/`-s`/`-r`; where they land by
 exactly one of `-o`/`-A`/`-B`:
 
-| Flag | Selects |
-|---|---|
-| `-b, --branch` | the whole branch relative to the destination's ancestors — jj's own gloss is that `-b=br -o=dst` equals `-s=roots(dst..br) -o=dst`. The default when none of the three is given is `-b @` |
-| `-s, --source` | the revset and all its descendants |
-| `-r, --revision` | just the revset, re-parenting its descendants onto its former parents |
-| `-o, --onto` | new parent; repeatable, so `-o p1 -o p2` makes a merge (`-d` is the older alias) |
-| `-A, --insert-after` / `-B, --insert-before` | splice into the DAG at a position, rewriting neighbours |
+| Flag                                         | Selects                                                                                                                                                                                   |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-b, --branch`                               | the whole branch relative to the destination's ancestors — jj's own gloss is that `-b=br -o=dst` equals `-s=roots(dst..br) -o=dst`. The default when none of the three is given is `-b @` |
+| `-s, --source`                               | the revset and all its descendants                                                                                                                                                        |
+| `-r, --revision`                             | just the revset, re-parenting its descendants onto its former parents                                                                                                                     |
+| `-o, --onto`                                 | new parent; repeatable, so `-o p1 -o p2` makes a merge (`-d` is the older alias)                                                                                                          |
+| `-A, --insert-after` / `-B, --insert-before` | splice into the DAG at a position, rewriting neighbours                                                                                                                                   |
 
 Also useful: `--skip-emptied` drops commits a rebase makes empty,
 `--keep-divergent` stops jj abandoning a copy, `--simplify-parents` prunes
@@ -207,10 +207,10 @@ jj git push --named <name>=<rev>           # create named bookmark and push
 One decision, on whether the name already exists locally. Check with
 `jj bookmark list` if you don't know:
 
-| Local bookmark | Command |
-|---|---|
+| Local bookmark    | Command                                                      |
+| ----------------- | ------------------------------------------------------------ |
 | doesn't exist yet | `jj git push --named <name>=<rev>` — creates, pushes, tracks |
-| already exists | `jj git push -b <name>` — pushes, tracks if untracked |
+| already exists    | `jj git push -b <name>` — pushes, tracks if untracked        |
 
 So `jj bookmark create <name>` followed by `jj git push --named <name>=<rev>`
 is always wrong: the create makes the name local, and `--named` then errors

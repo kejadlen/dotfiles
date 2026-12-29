@@ -59,17 +59,17 @@ with plain language.
 **Choose strong, specific verbs.** Replace vague verbs (forms of *be*,
 *occur*, *happen*) with verbs that say what actually happens.
 
-| Weak | Strong |
-|---|---|
-| The exception occurs when... | Dividing by zero raises the exception |
+| Weak                               | Strong                                  |
+| ---------------------------------- | --------------------------------------- |
+| The exception occurs when...       | Dividing by zero raises the exception   |
 | This error message happens when... | The system generates this error when... |
 
 **Reduce "there is" and "there are."** These pair a generic noun with a
 generic verb. Find the true subject and verb.
 
-| Before | After |
-|---|---|
-| There is a variable that stores... | The variable stores... |
+| Before                              | After                     |
+| ----------------------------------- | ------------------------- |
+| There is a variable that stores...  | The variable stores...    |
 | There are two facts you should know | You should know two facts |
 
 **Replace vague adjectives with data.** Subjective descriptors
@@ -91,12 +91,12 @@ a bulleted or numbered list.
 
 **Cut filler.** Common replacements:
 
-| Wordy | Concise |
-|---|---|
-| at this point in time | now |
-| determine the location of | find |
-| is able to | can |
-| causes the triggering of | triggers |
+| Wordy                     | Concise  |
+| ------------------------- | -------- |
+| at this point in time     | now      |
+| determine the location of | find     |
+| is able to                | can      |
+| causes the triggering of  | triggers |
 
 **Reduce subordinate clauses that branch into separate ideas.** If a
 clause introduced by *which*, *because*, *since*, or *unless* carries

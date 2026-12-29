@@ -56,12 +56,12 @@ const BASE_COMMANDS: CommandRule = {
 
 ### Rule Types
 
-| Rule | Meaning | Example |
-|------|---------|---------|
-| `true` | Allow with any arguments | `ls: true` |
-| `string[]` | Allow only these subcommands | `jj: ["diff", "log"]` |
-| `{ ... }` | Recurse into subcommands | `gh: { pr: ["list", "view"] }` |
-| `(args) => boolean` | Custom predicate | `rake: (a) => a.startsWith("-T")` |
+| Rule                | Meaning                      | Example                           |
+| ------------------- | ---------------------------- | --------------------------------- |
+| `true`              | Allow with any arguments     | `ls: true`                        |
+| `string[]`          | Allow only these subcommands | `jj: ["diff", "log"]`             |
+| `{ ... }`           | Recurse into subcommands     | `gh: { pr: ["list", "view"] }`    |
+| `(args) => boolean` | Custom predicate             | `rake: (a) => a.startsWith("-T")` |
 
 Rules are recursive — arrays and objects can nest to any depth:
 

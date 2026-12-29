@@ -97,11 +97,11 @@ whoever dispatched them, after reviewing the work.
 
 ## Gotchas
 
-| Symptom | Cause and fix |
-|---------|---------------|
-| Files written in one workspace vanish | A concurrent rewrite left the change divergent. See the `jj` skill's Divergent changes section; recover, don't rewrite |
-| mise errors "Config files ... are not trusted" | The new workspace's `mise.toml` is a new path. Ask the user to run `mise trust <workspace>/mise.toml` |
-| Conflicts after another workspace's rewrite | Expected. Resolve them with the `resolve-conflicts` skill |
+| Symptom                                        | Cause and fix                                                                                                          |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Files written in one workspace vanish          | A concurrent rewrite left the change divergent. See the `jj` skill's Divergent changes section; recover, don't rewrite |
+| mise errors "Config files ... are not trusted" | The new workspace's `mise.toml` is a new path. Ask the user to run `mise trust <workspace>/mise.toml`                  |
+| Conflicts after another workspace's rewrite    | Expected. Resolve them with the `resolve-conflicts` skill                                                              |
 
 ## References
 

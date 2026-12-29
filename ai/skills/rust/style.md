@@ -374,13 +374,13 @@ file, or another process.
 
 Replace them with their fallible counterparts:
 
-| Panicking | Fallible alternative |
-|---|---|
-| `xs[i]` | `xs.get(i).ok_or(...)?` |
-| `s.parse::<u32>().unwrap()` | `s.parse::<u32>()?` |
-| `a + b` (where overflow is possible) | `a.checked_add(b).ok_or(...)?` |
-| `usize::try_from(n).unwrap()` | `usize::try_from(n)?` |
-| `slice[start..end]` | `slice.get(start..end).ok_or(...)?` |
+| Panicking                            | Fallible alternative                |
+| ------------------------------------ | ----------------------------------- |
+| `xs[i]`                              | `xs.get(i).ok_or(...)?`             |
+| `s.parse::<u32>().unwrap()`          | `s.parse::<u32>()?`                 |
+| `a + b` (where overflow is possible) | `a.checked_add(b).ok_or(...)?`      |
+| `usize::try_from(n).unwrap()`        | `usize::try_from(n)?`               |
+| `slice[start..end]`                  | `slice.get(start..end).ok_or(...)?` |
 
 The `[lints.clippy]` block in the `Cargo.toml` template (see
 `scaffolding.md`) makes the relevant lints — `unwrap_used`,

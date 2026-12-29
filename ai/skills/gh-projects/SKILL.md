@@ -53,15 +53,15 @@ Needed for `item-edit`. Extract from `field-list` or `view` JSON output, or from
 
 ## Common Operations
 
-| Task | Command |
-|---|---|
-| List items | `gh project item-list <num> --owner "@me"` |
-| Add issue/PR | `gh project item-add <num> --owner "@me" --url <issue-url>` |
-| Create draft | `gh project item-create <num> --owner "@me" --title "..." --body "..."` |
-| Change status | `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --single-select-option-id <option-id>` |
-| Edit text field | `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --text "..."` |
-| Clear field | `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --clear` |
-| View in browser | `gh project view <num> --owner "@me" --web` |
+| Task            | Command                                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| List items      | `gh project item-list <num> --owner "@me"`                                                                                  |
+| Add issue/PR    | `gh project item-add <num> --owner "@me" --url <issue-url>`                                                                 |
+| Create draft    | `gh project item-create <num> --owner "@me" --title "..." --body "..."`                                                     |
+| Change status   | `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --single-select-option-id <option-id>` |
+| Edit text field | `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --text "..."`                          |
+| Clear field     | `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --clear`                               |
+| View in browser | `gh project view <num> --owner "@me" --web`                                                                                 |
 
 ## Batching
 

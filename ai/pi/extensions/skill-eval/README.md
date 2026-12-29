@@ -4,11 +4,11 @@ Three ways to judge a skill or `AGENTS.md` file, from cheapest to most
 expensive. All three push toward a smaller file: efficacy is the bar every
 change has to clear, and length is what gets optimized once it's cleared.
 
-| Command | What it does | Cost |
-|---------|--------------|------|
-| `/skill-eval` or `/skill-eval triage` | Ranks in-context skills and `AGENTS.md` files by line count and 90-day usage from session logs | Free |
-| `/skill-eval review <target>` | Queues the file's text into the conversation with a trim rubric | One turn |
-| `/skill-eval run <skill>` | Runs the skill's `evals.yml` through nested `pi` processes | API credit |
+| Command                               | What it does                                                                                   | Cost       |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------- |
+| `/skill-eval` or `/skill-eval triage` | Ranks in-context skills and `AGENTS.md` files by line count and 90-day usage from session logs | Free       |
+| `/skill-eval review <target>`         | Queues the file's text into the conversation with a trim rubric                                | One turn   |
+| `/skill-eval run <skill>`             | Runs the skill's `evals.yml` through nested `pi` processes                                     | API credit |
 
 Triage and review are also available to the model through the `skill_eval`
 tool. Evals are not: they spend real money, so only you start them.
@@ -137,12 +137,12 @@ behavior contradicts a git-shaped instinct.
 
 ## Layout
 
-| File | Contents |
-|------|----------|
-| `index.ts` | Command and tool registration, triage, review, target resolution |
-| `evals.ts` | `evals.yml` loading and validation |
-| `subagent.ts` | Spawning nested `pi` processes and parsing their JSON event stream |
-| `run.ts` | Case orchestration, judging, scoring, report and follow-up formatting |
+| File          | Contents                                                              |
+| ------------- | --------------------------------------------------------------------- |
+| `index.ts`    | Command and tool registration, triage, review, target resolution      |
+| `evals.ts`    | `evals.yml` loading and validation                                    |
+| `subagent.ts` | Spawning nested `pi` processes and parsing their JSON event stream    |
+| `run.ts`      | Case orchestration, judging, scoring, report and follow-up formatting |
 
 Tests run without spending API credit; a stub entrypoint injected through
 `PI_BIN` stands in for `pi`.
