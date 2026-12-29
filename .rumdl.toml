@@ -1,0 +1,7 @@
+[global]
+# Only table alignment so far.
+enable = ["MD060"]
+
+[MD060]
+enabled = true
+style = "aligned"

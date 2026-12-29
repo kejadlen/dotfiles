@@ -1,0 +1,61 @@
+#!/usr/bin/env dotslash
+
+{
+  "name": "rumdl",
+  "platforms": {
+    "macos-aarch64": {
+      "size": 9899263,
+      "hash": "blake3",
+      "digest": "8e71d63dbd7dfcbfa4b04b03be24a3d09ee84111eddad598c293312dc0ace38c",
+      "path": "rumdl",
+      "providers": [
+        {
+          "url": "https://github.com/rvben/rumdl/releases/download/v0.4.5/rumdl-v0.4.5-aarch64-apple-darwin.tar.gz"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/rvben/rumdl",
+          "tag": "v0.4.5",
+          "name": "rumdl-v0.4.5-aarch64-apple-darwin.tar.gz"
+        }
+      ],
+      "format": "tar.gz"
+    },
+    "linux-aarch64": {
+      "size": 10203664,
+      "hash": "blake3",
+      "digest": "e9eee0e0cbfbb1d6907dfe565eadc81a77f8d37e7288f9a2bf957a413df86b70",
+      "path": "rumdl",
+      "providers": [
+        {
+          "url": "https://github.com/rvben/rumdl/releases/download/v0.4.5/rumdl-v0.4.5-aarch64-unknown-linux-musl.tar.gz"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/rvben/rumdl",
+          "tag": "v0.4.5",
+          "name": "rumdl-v0.4.5-aarch64-unknown-linux-musl.tar.gz"
+        }
+      ],
+      "format": "tar.gz"
+    },
+    "linux-x86_64": {
+      "size": 11281883,
+      "hash": "blake3",
+      "digest": "3f88f34b0d748c88877872dd2ac501ee701bc315981e13eb896bfdb94d0fb10e",
+      "path": "rumdl",
+      "providers": [
+        {
+          "url": "https://github.com/rvben/rumdl/releases/download/v0.4.5/rumdl-v0.4.5-x86_64-unknown-linux-musl.tar.gz"
+        },
+        {
+          "type": "github-release",
+          "repo": "https://github.com/rvben/rumdl",
+          "tag": "v0.4.5",
+          "name": "rumdl-v0.4.5-x86_64-unknown-linux-musl.tar.gz"
+        }
+      ],
+      "format": "tar.gz"
+    }
+  }
+}

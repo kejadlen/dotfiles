@@ -23,3 +23,4 @@ Each record has these sections:
 - [2026-12-21: Split personal apps into their own profile](2026-12-21-split-personal-apps-into-their-own-profile.md)
 - [2026-12-26: List DotSlash releases on the Renovate dashboard](2026-12-26-list-dotslash-releases-on-the-renovate-dashboard.md)
 - [2026-12-28: Run Neovim pickers through fry in Rex floats](2026-12-28-run-neovim-pickers-in-rex-floats.md)
+- [2026-12-29: Format Markdown with rumdl](2026-12-29-format-markdown-with-rumdl.md)

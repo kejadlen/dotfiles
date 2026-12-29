@@ -275,6 +275,17 @@ namespace :dotslash do
     update_dotslash_release(name: "jeans", repo: "kejadlen/jeans", dotslash: "jeans")
   end
 
+  desc "Update rumdl"
+  task(:rumdl) do
+    update_dotslash_release(name: "rumdl", repo: "rvben/rumdl", assets: ->(tag) {
+      {
+        "macos-aarch64" => "rumdl-#{tag}-aarch64-apple-darwin.tar.gz",
+        "linux-aarch64" => "rumdl-#{tag}-aarch64-unknown-linux-musl.tar.gz",
+        "linux-x86_64" => "rumdl-#{tag}-x86_64-unknown-linux-musl.tar.gz",
+      }
+    })
+  end
+
   desc "Update all dotslash files"
   task all: %i[
     age
@@ -292,6 +303,7 @@ namespace :dotslash do
     prime-agent
     ramekin
     ranger
+    rumdl
     sops
     tree_sitter
     viri

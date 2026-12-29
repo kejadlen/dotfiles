@@ -46,6 +46,11 @@
            :formatCanRange true
            :rootMarkers [:.prettierrc.json]}]
       json [(fmt "jq .")]
+      ;; Only in projects that configure it, so other repos aren't reformatted.
+      markdown [{:formatCommand "rumdl fmt --stdin --stdin-filename ${INPUT}"
+                 :formatStdin true
+                 :rootMarkers [:.rumdl.toml]
+                 :requireMarker true}]
       yaml [(fmt "yamlfmt -in")]]
   (lsp.config :efm
               {:init_options {:documentFormatting true
@@ -56,9 +61,10 @@
                :settings {:languages {: fennel
                                       : js
                                       : json
+                                      : markdown
                                       :typescript js
                                       :typescriptreact js
                                       : yaml}
                           ;; since otherwise eslint goes haywire
                           :lintDebounce 1000000000}
-               :filetypes [:fennel :json :typescriptreact :yaml]}))
+               :filetypes [:fennel :json :markdown :typescriptreact :yaml]}))
