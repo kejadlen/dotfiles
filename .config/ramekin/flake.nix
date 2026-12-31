@@ -68,6 +68,7 @@
             ranger
             renovate # Includes renovate-config-validator.
             ripgrep
+            rumdl
             zizmor
           ];
 
