@@ -2,22 +2,49 @@
 
 # Runs fry for Neovim, inside the Rex float that .config/nvim/fnl/fry.fnl
 # opens. SOURCE is a shell command that prints the records. The accept key and
-# the picked value go over RPC to the Neovim listening on SERVER, in the block
-# OPENER, tagged with ID so it knows which picker they answer.
+# the picked values go over RPC to the Neovim listening on SERVER, in the block
+# OPENER, tagged with ID so it knows which picker they answer. A cancel is
+# reported too, since Neovim may be blocked on the answer.
 #
-# Usage: ,nvim-fry SERVER OPENER ID SOURCE [FRY_OPTION...]
+# The options must include --accept, so that fry names the accept key.
+#
+# Usage: ,nvim-fry SERVER OPENER ID SOURCE FRY_OPTION...
 
 set -euo pipefail
 if [[ "${TRACE-0}" == "1" ]]; then
     set -o xtrace
 fi
 
+# Global, because the EXIT trap runs after main's locals are gone.
+server=""
+id=""
+
+# With any stream on the terminal, the nvim client starts its UI and takes a
+# second to exit, so keep all three off it.
+call_neovim() {
+    if ! nvim --server "$server" --remote-expr "v:lua.require'fry'.$1" \
+        </dev/null >/dev/null 2>&1; then
+        echo "Couldn't reach Neovim at $server." >&2
+        return 1
+    fi
+}
+
+# Neovim ignores a cancel for a picker that already has its answer.
+cancel() {
+    call_neovim "cancel($id)" || true
+}
+
 main() {
-    local server=$1 opener=$2 id=$3 source=$4
+    server=$1
+    id=$3
+    local opener=$2 source=$4
     shift 4
+    trap cancel EXIT
+    # Rex hangs up when the float is closed from outside; exit runs the trap.
+    trap 'exit 129' HUP
 
     local result status=0
-    result=$(sh -c "$source" | fry --accept ctrl-t,ctrl-v,ctrl-x "$@") || status=$?
+    result=$(sh -c "$source" | fry "$@") || status=$?
 
     # Exit 2 is a fry error: leave the float open so it's readable.
     if [[ -z "$result" ]] && ((status == 2)); then
@@ -25,13 +52,18 @@ main() {
     fi
 
     if [[ -n "$result" ]]; then
-        local key=${result%%$'\n'*}
-        local value=${result#*$'\n'}
-        # Vimscript escapes a single quote by doubling it.
-        local quote="'"
-        value=${value//$quote/$quote$quote}
-        nvim --server "$server" \
-            --remote-expr "v:lua.require'fry'.accept($id, '$key', '$value')" >/dev/null
+        local key="" value values="" quote="'"
+        {
+            IFS= read -r key
+            while IFS= read -r value; do
+                # Vimscript escapes a single quote by doubling it.
+                values+="'${value//$quote/$quote$quote}', "
+            done
+        } <<<"$result"
+        call_neovim "accept($id, '$key', [$values])"
+    else
+        # Closing the float below can kill this script before the trap runs.
+        cancel
     fi
 
     # Closing a focused layer doesn't hand focus back to the opener.
