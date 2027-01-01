@@ -34,12 +34,17 @@ declare global {
   interface DevKejadlen {
     /** Show a transient notification overlay in the browser UI. */
     notify(text: string): void;
-    /** Add a browser.* listener that removes itself after :config_reload; defined in glide.ts. */
+    /** Add a browser.* listener that removes itself once this window loads a newer config; defined in glide.ts. */
     listen<T extends (...args: any[]) => any, P extends unknown[]>(
       event: { addListener(callback: T, ...params: P): void; removeListener(callback: T): void },
       listener: T,
       ...params: P
-    ): void;
+    ): Promise<void>;
+    /** Handle top-level navigations in this window before they load; defined in glide.ts. */
+    interceptNavigation(
+      urls: string[],
+      listener: Parameters<typeof browser.webRequest.onBeforeRequest.addListener>[0],
+    ): Promise<void>;
   }
 
   interface GlideGlobals {

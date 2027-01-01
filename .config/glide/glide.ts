@@ -16,31 +16,61 @@
 //
 // Try typing `glide.` and see what you can do!
 
-// :config_reload doesn't remove browser.* listeners, so old ones keep running
-// on their old config's state. A listener added with `listen` removes itself
-// once a newer config has loaded. Defined before any include, since
-// glide.include evaluates files asynchronously.
-const CONFIG_GENERATION_PREF = "dev.kejadlen.config_generation";
-const configGeneration = `${Date.now()}-${Math.random()}`;
-glide.prefs.set(CONFIG_GENERATION_PREF, configGeneration);
+// Each window runs its own copy of this config, but browser.* listeners are
+// global and outlive both :config_reload and the window that added them.
+// Defined before any include, since glide.include evaluates files asynchronously.
 
-function listen<T extends (...args: any[]) => any, P extends unknown[]>(
+// UrlEnter reports this window's own tab; `currentWindow` queries can resolve
+// to whichever window is frontmost.
+const ownWindowId = new Promise<number>((resolve) => {
+  glide.autocmds.create("UrlEnter", /^/, async function findOwnWindow({ tab_id }) {
+    const { windowId } = await browser.tabs.get(tab_id);
+    if (windowId === undefined) return;
+    glide.autocmds.remove("UrlEnter", findOwnWindow);
+    resolve(windowId);
+  });
+});
+
+// The document belongs to this window and survives :config_reload, so a newer
+// config here retires this one's listeners without touching other windows'.
+const GENERATION_ATTR = "data-dev-kejadlen-config-generation";
+const configGeneration = `${Date.now()}-${Math.random()}`;
+const claimedWindowId = ownWindowId.then((windowId) => {
+  document.documentElement.setAttribute(GENERATION_ATTR, configGeneration);
+  return windowId;
+});
+
+async function listen<T extends (...args: any[]) => any, P extends unknown[]>(
   event: { addListener(callback: T, ...params: P): void; removeListener(callback: T): void },
   listener: T,
   ...params: P
-): void {
+): Promise<void> {
   const guarded = ((...args: Parameters<T>) => {
-    if (glide.prefs.get(CONFIG_GENERATION_PREF) !== configGeneration) {
+    if (document.documentElement.getAttribute(GENERATION_ATTR) !== configGeneration) {
       event.removeListener(guarded);
       return;
     }
     return listener(...args);
   }) as T;
+  await claimedWindowId;
   event.addListener(guarded, ...params);
 }
 
+async function interceptNavigation(
+  urls: string[],
+  listener: Parameters<typeof browser.webRequest.onBeforeRequest.addListener>[0],
+): Promise<void> {
+  const windowId = await claimedWindowId;
+  await listen(
+    browser.webRequest.onBeforeRequest,
+    listener,
+    { urls, types: ["main_frame"], windowId },
+    ["blocking"],
+  );
+}
+
 // utils.glide.ts fills in the rest once it's included.
-glide.g["dev.kejadlen"] = { listen } as DevKejadlen;
+glide.g["dev.kejadlen"] = { listen, interceptNavigation } as DevKejadlen;
 
 glide.include("hints.glide.ts");
 glide.include("pihole.glide.ts");
@@ -99,8 +129,8 @@ glide.autocmds.create("UrlEnter", { hostname: "mail.google.com" }, async () => {
 // strip tracking params (rewrites the request before it fires, no reload)
 // forEach avoids Symbol.iterator, which Xray vision denies on cross-compartment values.
 const trackingParams = ["utm_*", "uta_*", "fbclid", "gclid"];
-listen(
-  browser.webRequest.onBeforeRequest,
+interceptNavigation(
+  ["<all_urls>"],
   (details) => {
     const url = new URL(details.url);
     const toDelete: string[] = [];
@@ -115,18 +145,14 @@ listen(
     for (const key of toDelete) url.searchParams.delete(key);
     return { redirectUrl: url.toString() };
   },
-  { urls: ["<all_urls>"], types: ["main_frame"] },
-  ["blocking"]
 );
 
 // doi -> sci-hub — intercept at network level before the redirect fires
-listen(
-  browser.webRequest.onBeforeRequest,
+interceptNavigation(
+  ["*://doi.org/*"],
   (details) => {
     return { redirectUrl: `https://sci-hub.st/${details.url}` };
   },
-  { urls: ["*://doi.org/*"], types: ["main_frame"] },
-  ["blocking"]
 );
 
 glide.keymaps.set("normal", "yy", async () => {
