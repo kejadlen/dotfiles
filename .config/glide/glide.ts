@@ -72,6 +72,7 @@ async function interceptNavigation(
 // utils.glide.ts fills in the rest once it's included.
 glide.g["dev.kejadlen"] = { listen, interceptNavigation } as DevKejadlen;
 
+glide.include("apple-news.glide.ts");
 glide.include("hints.glide.ts");
 glide.include("pihole.glide.ts");
 glide.include("splits.glide.ts");
